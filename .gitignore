@@ -5,3 +5,5 @@ __pycache__/
 
 .venv/
 .admin-local
+
+frontend/node_modules/

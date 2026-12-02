@@ -24,3 +24,17 @@ gunicorn --bind 127.0.0.1:3000 ranch.wsgi
 ```
 
 Boshlang‘ich ma’lumotlarni bo‘sh bazaga bir marta yuklang. Keyingi ishga tushirishlarda mavjud .env va Docker disk jildidan foydalaning. Asosiy sahifa /, boshqaruv paneli /admin/, yangiliklar API manzili /backend/news/yangiliklar/. Qabul universitetning rasmiy portalida amalga oshiriladi. Media fayllari dist/media ichida saqlanadi.
+
+## React frontend
+
+React komponentlari va sahifalar `frontend/src` ichida. Sahifa yo‘llari `App.js` da, uslublarning yuklanish tartibi `styles.css` da. Frontend Django API’ga shu domenning `/backend/` manzili orqali murojaat qiladi.
+
+Node.js 22 yoki 24 bilan loyiha papkasidan bajaring.
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
+
+Build `dist/static/react` papkasiga yoziladi. Repoda tayyor build ham bor. Yangi builddan keyin ishlayotgan Gunicorn xizmatini qayta yuklang.

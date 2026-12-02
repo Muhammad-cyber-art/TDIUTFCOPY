@@ -1,6 +1,7 @@
 const logo = "/static/media/ranchLogo.1eb0c0349fd7f8618d6e6e26e7a8a161.svg";
 import { MdArrowDropDown } from "react-icons/md";
 import { FaArrowRight } from "react-icons/fa6";
+import SearchDialog, { searchLabel } from "./SearchDialog";
 import { MdSearch } from "react-icons/md";
 const userIcon = "/static/media/userLogin.274ae05b0e599ce3b98a533e5d1bdd6b.svg";
 import { useState, useEffect } from "react";
@@ -11,6 +12,7 @@ const ruFlag = "/static/media/ruFlag.143e2d2b10c45cd59e9e.png";
 const enFLag = "/static/media/enFlag.b9a2ba74e5f8a55977e7.png";
 
 export default function Navbar({ leng, setLeng }) {
+  const [searchOpen, setSearchOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -611,9 +613,10 @@ export default function Navbar({ leng, setLeng }) {
         </div>
 
         <div cmsKey="components/navbar/Navbar/div20" className="search">
-          <button cmsKey="components/navbar/Navbar/button38">
+          <button cmsKey="components/navbar/Navbar/button38" aria-label={searchLabel(leng)} aria-haspopup="dialog" onClick={() => setSearchOpen(true)}>
             <MdSearch cmsGraphic />
           </button>
+          {searchOpen && <SearchDialog language={leng} translations={currentTranslations} onClose={() => setSearchOpen(false)} />}
         </div>
 
         <div cmsKey="components/navbar/Navbar/div21" className="langugeSelect">

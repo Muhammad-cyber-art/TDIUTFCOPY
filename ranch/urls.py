@@ -16,6 +16,7 @@ def frontend(request, **kwargs):
 
 urlpatterns = [
     path("admin/editor/", editor.editor_entry, name="site_editor"),
+    path("backend/search/", views.search),
     path("backend/editor/config/", editor.configuration),
     path("backend/editor/save/", editor.save_element),
     path("backend/editor/upload/", editor.upload),

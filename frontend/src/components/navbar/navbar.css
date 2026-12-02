@@ -512,3 +512,13 @@ nav .login:hover div {
     }
 
 }
+dialog.utu-search { position: fixed; inset: 0; margin: auto; width: min(32rem, 90vw); max-height: 75vh; padding: 1.25rem; border: 1px solid #bdc8d6; border-radius: .75rem; color: #182735; background: white; overflow: auto; box-sizing: border-box; }
+.utu-search::backdrop { background: rgb(15 27 48 / 55%); }
+.utu-search header { position: static; display: flex; justify-content: space-between; align-items: center; width: auto; height: auto; margin-bottom: .75rem; }
+.utu-search h2 { font-size: 1.25rem; }
+nav .search .utu-search button { font-size: 1.6rem; padding: .25rem .5rem; cursor: pointer; }
+.utu-search input { width: 100%; box-sizing: border-box; font: inherit; padding: .65rem; border: 1px solid #697e92; border-radius: .35rem; }
+.utu-search p { margin: .65rem 0; }
+.utu-search ul { list-style: none; padding: 0; }
+.utu-search li a { display: block; padding: .65rem 0; border-bottom: 1px solid #dce2e8; color: #143e69; }
+.utu-search small { display: block; color: #536476; }

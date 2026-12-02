@@ -1,9 +1,10 @@
 from django.core.paginator import Paginator, InvalidPage
+from django.db.models import Q
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_safe
 
-from .models import News, Article, Department, DepartmentMember
+from .models import News, Article, Department, DepartmentMember, DayProgram, EveningProgram, MastersProgram
 
 
 def public_fields(model):
@@ -40,3 +41,29 @@ def department_members(request, pk):
     get_object_or_404(Department, pk=pk)
     rows = DepartmentMember.objects.filter(category_id=pk).values(*public_fields(DepartmentMember))
     return JsonResponse(list(rows), safe=False)
+
+
+@require_safe
+def search(request):
+    query = request.GET.get("q", "").strip()
+    language = request.GET.get("lang", "uz")
+    if language not in ("uz", "ru", "en") or len(query) > 100:
+        return JsonResponse({"error": "Invalid search parameters"}, status=400)
+    results = []
+    if len(query) >= 2:
+        sources = (
+            (News, "title", "/news/{}", "news"),
+            (Article, "title", "/qqk/{}", "article"),
+            (Department, "name", "/department/{}", "department"),
+            (DayProgram, "name", "/kunduzgi", "fullTime"),
+            (EveningProgram, "name", "/sirtqi", "correspondence"),
+            (MastersProgram, "name", "/magistratura", "master"),
+        )
+        for model, field, route, kind in sources:
+            title = f"{field}_{language}"
+            match = Q(**{f"{title}__icontains": query})
+            if kind in ("fullTime", "correspondence", "master"):
+                match |= Q(code__icontains=query)
+            for pk, label in model.objects.filter(match).values_list("pk", title)[:8]:
+                results.append({"title": label, "url": route.format(pk), "kind": kind, "id": pk})
+    return JsonResponse({"results": results})

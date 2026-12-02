@@ -8,12 +8,12 @@ from .models import News, Article, Department, DepartmentMember, DayProgram, Eve
 
 
 def public_fields(model):
-    return [field.name for field in model._meta.concrete_fields if field.name != "position"]
+    return [field.name for field in model._meta.concrete_fields if field.name not in {"position", "published"}]
 
 
 @require_safe
 def collection(request, model):
-    rows = model.objects.values(*public_fields(model))
+    rows = model.objects.filter(published=True).values(*public_fields(model))
     if model is News:
         paginator = Paginator(rows, 10)
         try:
@@ -33,13 +33,13 @@ def collection(request, model):
 
 @require_safe
 def detail(request, model, pk):
-    return JsonResponse(get_object_or_404(model.objects.values(*public_fields(model)), pk=pk))
+    return JsonResponse(get_object_or_404(model.objects.filter(published=True).values(*public_fields(model)), pk=pk))
 
 
 @require_safe
 def department_members(request, pk):
-    get_object_or_404(Department, pk=pk)
-    rows = DepartmentMember.objects.filter(category_id=pk).values(*public_fields(DepartmentMember))
+    get_object_or_404(Department, pk=pk, published=True)
+    rows = DepartmentMember.objects.filter(category_id=pk, published=True).values(*public_fields(DepartmentMember))
     return JsonResponse(list(rows), safe=False)
 
 
@@ -49,6 +49,10 @@ def search(request):
     language = request.GET.get("lang", "uz")
     if language not in ("uz", "ru", "en") or len(query) > 100:
         return JsonResponse({"error": "Invalid search parameters"}, status=400)
+    return JsonResponse({"results": find_matches(query, language)})
+
+
+def find_matches(query, language):
     results = []
     if len(query) >= 2:
         sources = (
@@ -64,6 +68,6 @@ def search(request):
             match = Q(**{f"{title}__icontains": query})
             if kind in ("fullTime", "correspondence", "master"):
                 match |= Q(code__icontains=query)
-            for pk, label in model.objects.filter(match).values_list("pk", title)[:8]:
+            for pk, label in model.objects.filter(match, published=True).values_list("pk", title)[:8]:
                 results.append({"title": label, "url": route.format(pk), "kind": kind, "id": pk})
-    return JsonResponse({"results": results})
+    return results

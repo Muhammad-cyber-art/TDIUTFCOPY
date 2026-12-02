@@ -1,0 +1,33 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+          POSTGRES_DB: campus
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      DJANGO_SECRET_KEY: ephemeral-ci-instance
+      POSTGRES_PASSWORD: local-ci-only
+      POSTGRES_DB: campus
+      POSTGRES_USER: postgres
+      POSTGRES_PORT: "5432"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "24"}
+      - run: npm ci && npm run build && npm audit
+        working-directory: frontend
+      - run: pip install -r requirements.lock playwright==1.62.0
+      - run: pipx run pip-audit --no-deps --disable-pip -r requirements.lock
+      - run: python -m playwright install --with-deps chromium
+      - run: python manage.py makemigrations --check && python manage.py collectstatic --noinput && python manage.py test content qa.browser

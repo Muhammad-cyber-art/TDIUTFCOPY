@@ -1,0 +1,10 @@
+<!doctype html><html lang="{{ lang }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · Ochiq Kampus</title><meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}"><meta property="og:url" content="{{ canonical }}"><meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }} · Ochiq Kampus"><meta property="og:description" content="{{ description }}">
+<link rel="stylesheet" href="/assets/portal.css"><script defer src="/assets/portal.js"></script>
+</head><body><div id="root"><header>Ochiq Kampus</header><main><h1>{{ title }}</h1>
+{% for item in data.intro %}<article>{{ item.text|striptags }}</article>{% endfor %}
+{% for item in data.items %}<p>{% if item.link %}<a href="{{ item.link }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</p>{% endfor %}
+</main></div>{{ data|json_script:"portal-data" }}</body></html>

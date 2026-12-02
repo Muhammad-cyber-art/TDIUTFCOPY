@@ -2,6 +2,7 @@ from django.db import models
 
 
 class OrderedContent(models.Model):
+    published = models.BooleanField("Nashrga tasdiqlangan", default=False)
     position = models.PositiveIntegerField("Tartib", default=0)
 
     class Meta:
@@ -166,6 +167,9 @@ class Article(OrderedContent):
 
 
 class News(OrderedContent):
+    channel = models.CharField(max_length=16, blank=True, choices=[
+        ("campus", "Universitet"), ("international", "Xalqaro"), ("events", "Tadbirlar"),
+    ])
     title_uz = models.TextField(blank=True)
     title_ru = models.TextField(blank=True)
     title_en = models.TextField(blank=True)
@@ -179,6 +183,7 @@ class News(OrderedContent):
     views = models.PositiveIntegerField(default=0)
 
     class Meta(OrderedContent.Meta):
+        indexes = [models.Index(fields=["published", "position", "-id"]), models.Index(fields=["published", "channel", "position", "-id"])]
         verbose_name = verbose_name_plural = "Yangiliklar"
 
 
@@ -231,9 +236,33 @@ class ElementRevision(models.Model):
 
 
 class SiteImage(models.Model):
+    released = models.BooleanField(default=False)
     name = models.CharField("Fayl nomi", max_length=180)
     data = models.BinaryField()
     created = models.DateTimeField(auto_now_add=True)
 
+    def __str__(self):
+        return self.name
+
     class Meta:
         verbose_name_plural = "Yuklangan rasmlar"
+
+class SectionContent(OrderedContent):
+    section = models.CharField(max_length=80, db_index=True)
+    title_uz = models.TextField(blank=True)
+    title_ru = models.TextField(blank=True)
+    title_en = models.TextField(blank=True)
+    desc_uz = models.TextField(blank=True)
+    desc_ru = models.TextField(blank=True)
+    desc_en = models.TextField(blank=True)
+    link = models.URLField(blank=True)
+    image = models.ForeignKey(SiteImage, blank=True, null=True, on_delete=models.PROTECT)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name_plural = "Sahifa materiallari"
+
+
+class LoginWindow(models.Model):
+    fingerprint = models.CharField(max_length=64, unique=True)
+    started = models.DateTimeField(db_index=True)
+    attempts = models.PositiveIntegerField(default=0)

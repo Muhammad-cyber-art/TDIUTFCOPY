@@ -14,7 +14,7 @@ function addedBlock(block, index, list) {
 export const ManagedElement = forwardRef(function ManagedElement({ elementType, cmsKey, cmsItem, ...props }, forwarded) {
   const cms = useContext(CmsContext);
   if (!cms) return createElement(elementType, { ...props, ref: forwarded });
-  const scope = /components\/(navbar|footer)\//.test(cmsKey) ? "global" : cms.path;
+  const scope = cmsKey.startsWith("portal/shared/") ? "global" : cms.path;
   const slot = slotOf({cmsKey, cmsItem});
   const key = recordKey(scope, cms.language, slot);
   const record = cms.records.get(key);
@@ -32,10 +32,11 @@ export const ManagedElement = forwardRef(function ManagedElement({ elementType, 
     if (iconTypes.has(child?.type)) icons.push(index);
     if (child?.props?.cmsKey) siblings.push(slotOf(child.props));
   });
-  if (settings.icons || settings.texts || settings.order || settings.additions?.length) {
+  const additions = containers.has(kind) && !props.dangerouslySetInnerHTML ? settings.additions || [] : [];
+  if (!props.dangerouslySetInnerHTML && (nodes.length || additions.length)) {
     const children = nodes.map((child, index) => settings.icons?.[index] && iconTypes.has(child?.type)
       ? <img key={"cms-icon-"+index} src={settings.icons[index]} alt="" width="16" height="16" />
-      : settings.texts?.[index] ?? child);
+      : index in texts ? settings.texts?.[index] ?? child : child);
     if (settings.order) {
       const positions = children.flatMap((c,i) => c?.props?.cmsKey ? [i] : []);
       const rank = new Map(settings.order.map((v,i) => [v,i]));
@@ -43,13 +44,13 @@ export const ManagedElement = forwardRef(function ManagedElement({ elementType, 
         (rank.get(slotOf(a.props)) ?? Infinity) - (rank.get(slotOf(b.props)) ?? Infinity));
       positions.forEach((pos,i) => {children[pos] = sorted[i]});
     }
-    props.children = [...children, ...(settings.additions || []).map((b,i) => addedBlock(b,i,["ul","ol"].includes(kind)))];
+    props.children = [...children, ...additions.map((b,i) => addedBlock(b,i,["ul","ol"].includes(kind)))];
   }
   if (settings.htmlText !== undefined && props.dangerouslySetInnerHTML) {
-    props.dangerouslySetInnerHTML = {__html: DOMPurify.sanitize(settings.htmlText)};
+    props.dangerouslySetInnerHTML = {__html: DOMPurify.sanitize(settings.htmlText, {ALLOWED_TAGS:["p","b","strong","em","i","br","ul","ol","li"], ALLOWED_ATTR:[]})};
   }
-  if (settings.href !== undefined) props[elementType === "a" ? "href" : "to"] = settings.href;
-  for (const attr of ["src", "alt", "placeholder", "title"]) {
+  if (settings.href !== undefined && kind === "a") props[elementType === "a" ? "href" : "to"] = settings.href;
+  for (const attr of (kind === "img" ? ["src", "alt", "title"] : ["placeholder", "title"])) {
     if (settings[attr] !== undefined) props[attr] = settings[attr];
   }
   if (settings.background) props.style = {...props.style, backgroundImage: "url("+JSON.stringify(settings.background)+")"};

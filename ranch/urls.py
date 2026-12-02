@@ -1,17 +1,14 @@
-from django.conf import settings
 from django.contrib import admin
-from django.http import FileResponse
+from django.contrib.sitemaps.views import sitemap
+from portal import public
+from portal.routes import DETAIL, SECTIONS
+from portal.sitemaps import Pages, Records
 from django.urls import path, re_path
 from django.views.decorators.http import require_safe
 
 from content import editor, views
 from content.catalog import COLLECTIONS
 from content.models import Article, News
-
-
-@require_safe
-def frontend(request, **kwargs):
-    return FileResponse((settings.BASE_DIR / "dist/index.html").open("rb"), content_type="text/html; charset=utf-8")
 
 
 urlpatterns = [
@@ -26,10 +23,21 @@ urlpatterns = [
     re_path(r"^backend/news/yangiliklar/(?P<pk>[0-9]+)/?$", views.detail, {"model": News}),
     re_path(r"^backend/news/maqolalar/(?P<pk>[0-9]+)/?$", views.detail, {"model": Article}),
     path("backend/category/kafedrakontent/by-kafedra/<int:pk>/", views.department_members),
-    path("", frontend),
-    re_path(r"^(?:news|qqk|department)/[0-9]+/?$", frontend),
+    path("health/ready/", public.health),
+    path("search", public.search_page),
+    path("robots.txt", public.robots),
+    path("sitemap.xml", sitemap, {"sitemaps": {"pages": Pages, **{
+        key: Records(key, model) for key, (_, model) in DETAIL.items()
+    }}}),
+    path("", public.frontend),
 ]
-urlpatterns += [
-    re_path(rf"^{page.parent.name}/?$", frontend)
-    for page in (settings.BASE_DIR / "dist").glob("*/index.html")
-]
+urlpatterns += [re_path(rf"^{key}/?$", public.frontend, {"section": key}) for key in SECTIONS if key]
+urlpatterns += [re_path(rf"^{key}/(?P<pk>[0-9]+)/?$", public.frontend, {"section": key}) for key in DETAIL]
+
+
+def handler404(request, exception):
+    return public.error_response(request, 404)
+
+
+def handler500(request):
+    return public.error_response(request, 500)

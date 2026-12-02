@@ -91,7 +91,7 @@ function ElementForm({ node, record, language, update, select }) {
       <button onClick={() => set("additions",[...extras,{type:"text",text:""}])}>Blok qo‘shish</button>
     </details>}
     <div className="cms-actions"><button disabled={busy} onClick={() => save(draft)}>Saqlash</button>
-      <button disabled={busy || !record?.revision} onClick={() => save({})}>Asliga qaytarish</button></div>
+      <button disabled={busy || !record?.revision} onClick={() => {if (window.confirm("Elementning asl ko‘rinishi tiklansinmi?")) save({})}}>Asliga qaytarish</button></div>
     <p role="status">{message}</p>
   </div>;
 }
@@ -110,7 +110,7 @@ export default function SiteEditor({ language, setLanguage, children }) {
   const [issue, setIssue] = useState("");
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/backend/editor/config/", {signal:controller.signal})
+    fetch("/backend/editor/config/?" + new URLSearchParams({path, lang:language}), {signal:controller.signal})
       .then(res => {if (!res.ok) throw Error(); return res.json()})
       .then(data => {
         setRecords(new Map(data.elements.map(row => [recordKey(row.scope,row.language,row.slot),row])));
@@ -119,7 +119,7 @@ export default function SiteEditor({ language, setLanguage, children }) {
         if (requested && !data.editable) setIssue("Tahrirlash uchun vakolatli hisob bilan kiring.");
       }).catch(() => {if (!controller.signal.aborted && requested) setIssue("Tahrir sozlamalari yuklanmadi.")});
     return () => controller.abort();
-  }, [requested]);
+  }, [requested, path, language]);
   useEffect(() => { select(null) }, [path, language]);
   useEffect(() => {
     if (!editing || !picking) return;
@@ -147,7 +147,7 @@ export default function SiteEditor({ language, setLanguage, children }) {
     {editing && <aside className="cms-panel" style={dockLeft ? {left:12,right:"auto"} : undefined} aria-label="Sayt muharriri" onClick={e => e.stopPropagation()}>
       <header><strong>Sayt muharriri</strong><a href="/admin/">Admin panel</a></header>
       <details><summary>Sahifa, til va panel joyi</summary>
-        <label>Sahifa<select aria-label="Sahifa" value={path} onChange={event => location.assign(event.target.value+"?editor=1")}>
+        <label>Sahifa<select aria-label="Sahifa" value={path} onChange={event => location.assign(event.target.value+"?editor=1&lang="+language)}>
           {[...new Set([path,...pages])].map(page => <option key={page}>{page}</option>)}
         </select></label>
         <label>Til<select aria-label="Til" value={language} onChange={event => setLanguage(event.target.value)}>

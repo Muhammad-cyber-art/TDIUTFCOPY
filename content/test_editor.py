@@ -8,7 +8,7 @@ class EditorTests(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_superuser("editor", password="only-for-this-test")
         self.client.force_login(self.user)
-        self.payload = {"scope": "/newsAll", "slot": "pages/news/NewsAll/p1", "language": "uz",
+        self.payload = {"scope": "/newsAll", "slot": "portal/title", "language": "uz",
                         "revision": 0, "settings": {"texts": {"0": "Yangiliklar"}}}
 
     def save(self, client, payload):
@@ -37,3 +37,25 @@ class EditorTests(TestCase):
         for settings in ({"href": "javascript:alert(1)"}, {"icons": {"0": "data:text/html,invalid"}}):
             self.assertEqual(self.save(self.client, dict(self.payload, settings=settings)).status_code, 400)
         self.assertFalse(PageElement.objects.exists())
+
+    def test_upload_publication_roundtrip(self):
+        from io import BytesIO
+        from PIL import Image
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        endpoint = "/backend/editor/upload/"
+        self.assertEqual(Client().post(endpoint).status_code, 403)
+        bad_file = SimpleUploadedFile("bad.png", b"invalid image")
+        self.assertEqual(self.client.post(endpoint, {"image": bad_file}).status_code, 400)
+        contents = BytesIO()
+        Image.new("RGB", (4, 3)).save(contents, format="PNG")
+        photo = SimpleUploadedFile("sample.png", contents.getvalue(), content_type="image/png")
+        result = self.client.post(endpoint, {"image": photo})
+        self.assertEqual(result.status_code, 200)
+        address = result.json()["url"]
+        self.assertEqual(Client().get(address).status_code, 404)
+        self.assertEqual(self.save(self.client, dict(self.payload, settings={"src": address})).status_code, 200)
+        response = Client().get(address)
+        self.assertEqual(response["Content-Type"], "image/webp")
+        with Image.open(BytesIO(response.content)) as saved:
+            self.assertEqual(saved.size, (4, 3))

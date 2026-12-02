@@ -3,7 +3,7 @@ import re
 from io import BytesIO
 from urllib.parse import urlsplit
 
-from django.conf import settings
+from portal.routes import LANGUAGES, SECTIONS, DETAIL
 from django.contrib.admin.views.decorators import staff_member_required
 from django.db import transaction
 from django.http import HttpResponse, JsonResponse
@@ -12,7 +12,7 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from .models import ElementRevision, PageElement, SiteImage
+from .models import ElementRevision, PageElement, SiteImage, SectionContent
 
 
 def can_edit(request):
@@ -21,15 +21,24 @@ def can_edit(request):
 
 @staff_member_required
 def editor_entry(request):
+    if not can_edit(request):
+        return HttpResponse(status=403)
     return redirect("/?editor=1")
 
 
 @require_GET
 @ensure_csrf_cookie
 def configuration(request):
-    rows = PageElement.objects.values("scope", "slot", "language", "settings", "revision")
+    scope = request.GET.get("path", "/")
+    lang = request.GET.get("lang", "uz")
+    if len(scope) > 240 or lang not in LANGUAGES:
+        return JsonResponse({"error": "Invalid scope"}, status=400)
+    detail = re.fullmatch(r"/(news|department|qqk)/(\d+)/?", scope)
+    if detail and not DETAIL[detail[1]][1].objects.filter(pk=detail[2], published=True).exists():
+        return JsonResponse({"error": "Unknown page"}, status=404)
+    rows = PageElement.objects.filter(scope__in=("global", scope), language=lang, slot__startswith="portal/").values("scope", "slot", "language", "settings", "revision")
     editable = can_edit(request)
-    pages = ["/"] + sorted("/" + p.parent.name for p in (settings.BASE_DIR / "dist").glob("*/index.html")) if editable else []
+    pages = ["/" + k for k,v in SECTIONS.items() if not v.alias] if editable else []
     return JsonResponse({"elements": list(rows), "editable": editable, "pages": pages})
 
 
@@ -41,13 +50,15 @@ def string(value, limit):
 
 def url(value, image=False):
     string(value, 2048)
-    if any(ord(c) < 32 for c in value) or "\\" in value or value.startswith("//"):
+    if value != value.strip() or any(ord(c) < 32 for c in value) or "\\" in value or value.startswith("//"):
         raise ValueError
     parts = urlsplit(value)
     if parts.scheme in ("http", "https") and parts.hostname:
         return value
     if not image and parts.scheme in ("mailto", "tel"):
         return value
+    if value.startswith(("/admin", "/health", "/backend/")) and not re.fullmatch(r"/backend/editor/images/[0-9]+/", value):
+        raise ValueError
     if value.startswith("/") or (not image and value.startswith("#")):
         return value
     raise ValueError
@@ -108,19 +119,28 @@ def save_element(request):
         scope, lang, slot = data["scope"], data["language"], data["slot"]
         if not re.fullmatch(r"(?:global|/[\w/-]{0,239})", scope) or lang not in ("uz", "ru", "en"):
             raise ValueError
-        if not string(slot, 480) or type(data["revision"]) is not int:
+        if not string(slot, 480).startswith("portal/") or type(data["revision"]) is not int or data["revision"] < 0:
             raise ValueError
         validate(data["settings"])
     except (ValueError, TypeError, KeyError):
         return JsonResponse({"error": "Qiymat yoki havola noto‘g‘ri."}, status=400)
 
     with transaction.atomic():
-        row, _ = PageElement.objects.select_for_update().get_or_create(scope=scope, language=lang, slot=slot)
+        locked = PageElement.objects.select_for_update()
+        lookup = {"scope": scope, "language": lang, "slot": slot}
+        if data["revision"] == 0:
+            row, _ = locked.get_or_create(**lookup)
+        else:
+            row = locked.filter(**lookup).first()
+        if row is None:
+            return JsonResponse({"error": "Element versiyasi mavjud emas."}, status=409)
         if row.revision != data["revision"]:
             return JsonResponse({"error": "Boshqa tahrir saqlandi. Sahifani yangilang."}, status=409)
         row.settings = data["settings"]
         row.revision += 1
         row.save()
+        assets = re.findall(r'"/backend/editor/images/([0-9]{1,18})/"', json.dumps(row.settings))
+        SiteImage.objects.filter(pk__in=assets).update(released=True)
         ElementRevision.objects.create(element=row, number=row.revision, settings=row.settings, author=request.user)
     return JsonResponse({"revision": row.revision})
 
@@ -146,4 +166,7 @@ def upload(request):
 
 @require_GET
 def image(request, pk):
-    return HttpResponse(bytes(get_object_or_404(SiteImage, pk=pk).data), content_type="image/webp")
+    allowed = SiteImage.objects.all()
+    if not can_edit(request) and not SectionContent.objects.filter(image_id=pk, published=True).exists():
+        allowed = allowed.filter(released=True)
+    return HttpResponse(bytes(get_object_or_404(allowed, pk=pk).data), content_type="image/webp")

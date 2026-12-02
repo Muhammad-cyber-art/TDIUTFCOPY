@@ -1,15 +1,9 @@
-import { build } from "esbuild";
-
+import {build} from "esbuild";
 await build({
-  entryPoints: { app: "src/index.js", styles: "src/styles.css" },
-  outdir: "../dist/static/react",
-  bundle: true,
-  minify: true,
-  jsx: "automatic",
-  jsxImportSource: "ranch-cms",
-  alias: { "ranch-cms/jsx-runtime": "./src/cms/runtime.js" },
-  loader: { ".js": "jsx" },
-  external: ["/static/media/*"],
-  define: { "process.env.NODE_ENV": '"production"' },
-  logLevel: "info",
+  entryPoints: ["src/portal/App.jsx"],
+  outfile: "../delivery/assets/portal.js", bundle:true, minify:true,
+  jsx:"automatic", jsxImportSource:"ranch-cms",
+  alias:{"ranch-cms/jsx-runtime":"./src/cms/runtime.js"},
+  define:{"process.env.NODE_ENV":'"production"'},
+  legalComments:"external", logLevel:"info",
 });

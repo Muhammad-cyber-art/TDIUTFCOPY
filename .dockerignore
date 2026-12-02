@@ -1,0 +1,13 @@
+**
+!frontend/
+!frontend/**
+frontend/node_modules
+!content/
+!content/**
+!ranch/
+!ranch/**
+!portal/
+!portal/**
+!requirements.lock
+!manage.py
+**/__pycache__

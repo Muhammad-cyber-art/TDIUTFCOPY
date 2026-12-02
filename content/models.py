@@ -1,0 +1,202 @@
+from django.db import models
+
+
+class OrderedContent(models.Model):
+    position = models.PositiveIntegerField("Tartib", default=0)
+
+    class Meta:
+        abstract = True
+        ordering = ("position", "-pk")
+
+    def __str__(self):
+        for field in ("title_uz", "name_uz", "full_name_uz", "title"):
+            value = getattr(self, field, None)
+            if value:
+                return value
+        return f"{self._meta.verbose_name} #{self.pk}"
+
+
+class Partner(OrderedContent):
+    title = models.TextField(blank=True)
+    image = models.TextField(blank=True)
+    url_link = models.TextField(blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Hamkorlar"
+
+
+class Homepage(OrderedContent):
+    ranch_yuzi = models.TextField(blank=True)
+    zdaniya_kunduzgi = models.TextField(blank=True)
+    zdaniya_gechki = models.TextField(blank=True)
+    contenttable = models.JSONField(default=list, blank=True)
+    plan2030_homecontent = models.JSONField(default=list, blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Bosh sahifa"
+
+
+class Ethics(OrderedContent):
+    desc_uz = models.TextField(blank=True)
+    desc_ru = models.TextField(blank=True)
+    desc_en = models.TextField(blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Axloq qoidalari"
+
+
+class Department(OrderedContent):
+    name_uz = models.TextField(blank=True)
+    name_ru = models.TextField(blank=True)
+    name_en = models.TextField(blank=True)
+    parent = models.IntegerField(null=True, blank=True)
+    image = models.TextField(null=True, blank=True)
+    children_kafedra = models.JSONField(default=list, blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Kafedralar"
+
+
+class University(OrderedContent):
+    title_uz = models.TextField(blank=True)
+    title_ru = models.TextField(blank=True)
+    title_en = models.TextField(blank=True)
+    desc_uz = models.TextField(blank=True)
+    desc_ru = models.TextField(blank=True)
+    desc_en = models.TextField(blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Universitet haqida"
+
+
+class Office(OrderedContent):
+    lavozim_uz = models.TextField(blank=True)
+    lavozim_ru = models.TextField(blank=True)
+    lavozim_en = models.TextField(blank=True)
+    otdel_name_uz = models.TextField(blank=True)
+    otdel_name_ru = models.TextField(blank=True)
+    otdel_name_en = models.TextField(blank=True)
+    image = models.TextField(blank=True)
+    name_uz = models.TextField(null=True, blank=True)
+    name_ru = models.TextField(null=True, blank=True)
+    name_en = models.TextField(null=True, blank=True)
+    cantact = models.TextField(null=True, blank=True)
+    email = models.TextField(null=True, blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Bo‘limlar"
+
+
+class Rectorate(OrderedContent):
+    name_uz = models.TextField(blank=True)
+    name_ru = models.TextField(blank=True)
+    name_en = models.TextField(blank=True)
+    lavozim_uz = models.TextField(blank=True)
+    lavozim_ru = models.TextField(blank=True)
+    lavozim_en = models.TextField(blank=True)
+    malumot_uz = models.TextField(null=True, blank=True)
+    malumot_ru = models.TextField(null=True, blank=True)
+    malumot_en = models.TextField(null=True, blank=True)
+    image = models.TextField(blank=True)
+    cantact = models.TextField(null=True, blank=True)
+    uchrashuv_vaqti_uz = models.TextField(blank=True)
+    uchrashuv_vaqti_ru = models.TextField(blank=True)
+    uchrashuv_vaqti_en = models.TextField(blank=True)
+    email = models.TextField(null=True, blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Rektorat"
+
+
+class Regulation(OrderedContent):
+    descriptions_uz = models.TextField(blank=True)
+    descriptions_ru = models.TextField(blank=True)
+    descriptions_en = models.TextField(blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Ichki tartib"
+
+
+class MastersProgram(OrderedContent):
+    code = models.TextField(blank=True)
+    name_uz = models.TextField(blank=True)
+    name_ru = models.TextField(blank=True)
+    name_en = models.TextField(blank=True)
+    price = models.TextField(blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Magistratura"
+
+
+class EveningProgram(OrderedContent):
+    code = models.TextField(blank=True)
+    name_uz = models.TextField(blank=True)
+    name_ru = models.TextField(blank=True)
+    name_en = models.TextField(blank=True)
+    price = models.TextField(blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Sirtqi ta’lim"
+
+
+class DayProgram(OrderedContent):
+    code = models.TextField(blank=True)
+    name_uz = models.TextField(blank=True)
+    name_ru = models.TextField(blank=True)
+    name_en = models.TextField(blank=True)
+    price = models.TextField(blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Kunduzgi ta’lim"
+
+
+class Article(OrderedContent):
+    title_uz = models.TextField(blank=True)
+    title_ru = models.TextField(blank=True)
+    title_en = models.TextField(blank=True)
+    desc_uz = models.TextField(blank=True)
+    desc_ru = models.TextField(blank=True)
+    desc_en = models.TextField(blank=True)
+    viewers = models.PositiveIntegerField(default=0)
+    created_at = models.TextField(blank=True)
+    slug = models.TextField(blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Maqolalar"
+
+
+class News(OrderedContent):
+    title_uz = models.TextField(blank=True)
+    title_ru = models.TextField(blank=True)
+    title_en = models.TextField(blank=True)
+    desc_uz = models.TextField(blank=True)
+    desc_ru = models.TextField(blank=True)
+    desc_en = models.TextField(blank=True)
+    image = models.TextField(blank=True)
+    post_url = models.TextField(null=True, blank=True)
+    category = models.IntegerField(null=True, blank=True)
+    created_at = models.TextField(blank=True)
+    views = models.PositiveIntegerField(default=0)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Yangiliklar"
+
+
+class DepartmentMember(OrderedContent):
+    full_name_uz = models.TextField(blank=True)
+    full_name_ru = models.TextField(blank=True)
+    full_name_en = models.TextField(blank=True)
+    image = models.TextField(null=True, blank=True)
+    kontakt = models.TextField(blank=True)
+    pochta = models.TextField(blank=True)
+    category = models.ForeignKey(Department, on_delete=models.CASCADE)
+    parent = models.IntegerField(null=True, blank=True)
+    lavozim_uz = models.TextField(blank=True)
+    lavozim_ru = models.TextField(blank=True)
+    lavozim_en = models.TextField(blank=True)
+    kafedra_malumotlari_uz = models.TextField(blank=True)
+    kafedra_malumotlari_ru = models.TextField(blank=True)
+    kafedra_malumotlari_en = models.TextField(blank=True)
+
+    class Meta(OrderedContent.Meta):
+        verbose_name = verbose_name_plural = "Kafedra xodimlari"

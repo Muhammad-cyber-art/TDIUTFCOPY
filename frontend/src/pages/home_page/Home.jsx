@@ -542,208 +542,208 @@ export default function Home() {
 
     return loading ? <Loading /> : (
         <>
-            <div className={"rightMenu"}>
-                <div className="rightMenuStudent" style={{ transform: openStudentMenu ? 'translateX(-100vw)' : null }}>
-                    <button className={openMenu ? 'noneBtn' : btnClassStatus}>
-                        <img src={menu2} alt="" />
-                        <span onClick={() => setOpenStudentMenu(true)}>{leng == 'uz' ? "Talabalar" : leng == 'ru' ? "Студенты" : "Students"}</span>
+            <div cmsKey="pages/home_page/Home/div1" className={"rightMenu"}>
+                <div cmsKey="pages/home_page/Home/div2" className="rightMenuStudent" style={{ transform: openStudentMenu ? 'translateX(-100vw)' : null }}>
+                    <button cmsKey="pages/home_page/Home/button1" className={openMenu ? 'noneBtn' : btnClassStatus}>
+                        <img cmsKey="pages/home_page/Home/img1" src={menu2} alt="" />
+                        <span cmsKey="pages/home_page/Home/span1" onClick={() => setOpenStudentMenu(true)}>{leng == 'uz' ? "Talabalar" : leng == 'ru' ? "Студенты" : "Students"}</span>
                     </button>
-                    <div className="rightMenuStudent_menu">
-                        <div className="rightMenuStudent_menu_info">
-                            <div className="rightMenuStudent_menu_info_left">
-                                <h1>{currentTranslations.loginToAccess}</h1>
-                                <Link to={"https://student.utu-ranch.uz/dashboard/login"}>
-                                    <button>{currentTranslations.login}</button>
+                    <div cmsKey="pages/home_page/Home/div3" className="rightMenuStudent_menu">
+                        <div cmsKey="pages/home_page/Home/div4" className="rightMenuStudent_menu_info">
+                            <div cmsKey="pages/home_page/Home/div5" className="rightMenuStudent_menu_info_left">
+                                <h1 cmsKey="pages/home_page/Home/h11">{currentTranslations.loginToAccess}</h1>
+                                <Link cmsKey="pages/home_page/Home/Link1" to={"https://student.utu-ranch.uz/dashboard/login"}>
+                                    <button cmsKey="pages/home_page/Home/button2">{currentTranslations.login}</button>
                                 </Link>
                             </div>
-                            <div className="rightMenuStudent_menu_info_right">
-                                <img src={gif} alt="" />
+                            <div cmsKey="pages/home_page/Home/div6" className="rightMenuStudent_menu_info_right">
+                                <img cmsKey="pages/home_page/Home/img2" src={gif} alt="" />
                             </div>
                         </div>
-                        <button onClick={closeRightStudentMenu} className={openStudentMenu ? 'rightMenuCloseBtn btnAnim' : 'rightMenuCloseBtn noneBtn'}>
-                            <img src={nazadMenu} alt="" />
-                            <span><RxExit /></span>
+                        <button cmsKey="pages/home_page/Home/button3" onClick={closeRightStudentMenu} className={openStudentMenu ? 'rightMenuCloseBtn btnAnim' : 'rightMenuCloseBtn noneBtn'}>
+                            <img cmsKey="pages/home_page/Home/img3" src={nazadMenu} alt="" />
+                            <span cmsKey="pages/home_page/Home/span2"><RxExit cmsGraphic /></span>
                         </button>
                     </div>
                 </div>
-                <div className="rightMenuMenu" style={{ transform: openMenu ? 'translateX(-110vw)' : 'translateX(0vw)' }}>
-                    <button className={openStudentMenu ? 'noneBtn' : btnClassStatus}>
-                        <img src={menu1} alt="" />
-                        <span onClick={() => setOpenMenu(true)}>{leng == 'uz' ? "Menyu" : leng == 'ru' ? "Меню" : "Menu"}</span>
+                <div cmsKey="pages/home_page/Home/div7" className="rightMenuMenu" style={{ transform: openMenu ? 'translateX(-110vw)' : 'translateX(0vw)' }}>
+                    <button cmsKey="pages/home_page/Home/button4" className={openStudentMenu ? 'noneBtn' : btnClassStatus}>
+                        <img cmsKey="pages/home_page/Home/img4" src={menu1} alt="" />
+                        <span cmsKey="pages/home_page/Home/span3" onClick={() => setOpenMenu(true)}>{leng == 'uz' ? "Menyu" : leng == 'ru' ? "Меню" : "Menu"}</span>
                     </button>
-                    <div style={{ display: openStudentMenu ? 'none' : openMenu ? '' : '' }} className="rightMenuMenu_menu">
-                        <img src={menuBg} alt="" />
-                        <div className="rightMenuMenu_menu_menus">
-                            <ul>
-                                <span>{currentTranslations.news}</span>
-                                <Link to={'/newsAll'}><li>{currentTranslations.news}</li></Link>
-                                <Link to={'/publicNews'}><li>{currentTranslations.publicEvents}</li></Link>
-                                <Link to={'/newsUnversity'}><li>{currentTranslations.university}</li></Link>
-                                <Link to={'/xalqaroNews'}><li>{currentTranslations.internationalRelations}</li></Link>
+                    <div cmsKey="pages/home_page/Home/div8" style={{ display: openStudentMenu ? 'none' : openMenu ? '' : '' }} className="rightMenuMenu_menu">
+                        <img cmsKey="pages/home_page/Home/img5" src={menuBg} alt="" />
+                        <div cmsKey="pages/home_page/Home/div9" className="rightMenuMenu_menu_menus">
+                            <ul cmsKey="pages/home_page/Home/ul1">
+                                <span cmsKey="pages/home_page/Home/span4">{currentTranslations.news}</span>
+                                <Link cmsKey="pages/home_page/Home/Link2" to={'/newsAll'}><li cmsKey="pages/home_page/Home/li1">{currentTranslations.news}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link3" to={'/publicNews'}><li cmsKey="pages/home_page/Home/li2">{currentTranslations.publicEvents}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link4" to={'/newsUnversity'}><li cmsKey="pages/home_page/Home/li3">{currentTranslations.university}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link5" to={'/xalqaroNews'}><li cmsKey="pages/home_page/Home/li4">{currentTranslations.internationalRelations}</li></Link>
                             </ul>
-                            <ul>
-                                <span>{currentTranslations.university}</span>
-                                <Link to={'/about'}><li>{currentTranslations.about}</li></Link>
-                                <Link to={'/department'}><li>{currentTranslations.departments}</li></Link>
-                                <Link to={'/departments'}><li>{currentTranslations.centers}</li></Link>
-                                <Link to={'/rektorat'}><li>{currentTranslations.rectorate}</li></Link>
-                                <Link to={'/rules'}><li>{currentTranslations.rules}</li></Link>
-                                <Link to={'/rulesEtika'}><li>{currentTranslations.ethics}</li></Link>
-                                <Link to={'/regulation'}><li>{currentTranslations.charter}</li></Link>
-                                <Link to={'/tashkiliytuzilmasi'}><li>{leng == 'uz' ? "Universitet tashkiliy tuzilmasi" : leng == 'ru' ? "Cтруктура Университета" : "Structure of the University"}</li></Link>
-                                <Link to={"/Vacancies"} > <li>{leng == "uz" ? "Vakansiyalar" : leng == "ru" ? "Вакансии" : "Vacancies"} </li> </Link>
+                            <ul cmsKey="pages/home_page/Home/ul2">
+                                <span cmsKey="pages/home_page/Home/span5">{currentTranslations.university}</span>
+                                <Link cmsKey="pages/home_page/Home/Link6" to={'/about'}><li cmsKey="pages/home_page/Home/li5">{currentTranslations.about}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link7" to={'/department'}><li cmsKey="pages/home_page/Home/li6">{currentTranslations.departments}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link8" to={'/departments'}><li cmsKey="pages/home_page/Home/li7">{currentTranslations.centers}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link9" to={'/rektorat'}><li cmsKey="pages/home_page/Home/li8">{currentTranslations.rectorate}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link10" to={'/rules'}><li cmsKey="pages/home_page/Home/li9">{currentTranslations.rules}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link11" to={'/rulesEtika'}><li cmsKey="pages/home_page/Home/li10">{currentTranslations.ethics}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link12" to={'/regulation'}><li cmsKey="pages/home_page/Home/li11">{currentTranslations.charter}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link13" to={'/tashkiliytuzilmasi'}><li cmsKey="pages/home_page/Home/li12">{leng == 'uz' ? "Universitet tashkiliy tuzilmasi" : leng == 'ru' ? "Cтруктура Университета" : "Structure of the University"}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link14" to={"/Vacancies"} > <li cmsKey="pages/home_page/Home/li13">{leng == "uz" ? "Vakansiyalar" : leng == "ru" ? "Вакансии" : "Vacancies"} </li> </Link>
                             </ul>
-                            <ul>
-                                <span>{currentTranslations.abutrient}</span>
-                                <Link to={'/kunduzgi'}><li>{currentTranslations.fullTime}</li></Link>
-                                <Link to={'https://qabul.utu-ranch.uz'}><li>{currentTranslations.onlineAdmission}</li></Link>
+                            <ul cmsKey="pages/home_page/Home/ul3">
+                                <span cmsKey="pages/home_page/Home/span6">{currentTranslations.abutrient}</span>
+                                <Link cmsKey="pages/home_page/Home/Link15" to={'/kunduzgi'}><li cmsKey="pages/home_page/Home/li14">{currentTranslations.fullTime}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link16" to={'https://qabul.utu-ranch.uz'}><li cmsKey="pages/home_page/Home/li15">{currentTranslations.onlineAdmission}</li></Link>
                             </ul>
-                            <ul>
-                                <span>HEMIS</span>
-                                <Link to={'https://student.utu-ranch.uz'}><li>HEMIS</li></Link>
+                            <ul cmsKey="pages/home_page/Home/ul4">
+                                <span cmsKey="pages/home_page/Home/span7">HEMIS</span>
+                                <Link cmsKey="pages/home_page/Home/Link17" to={'https://student.utu-ranch.uz'}><li cmsKey="pages/home_page/Home/li16">HEMIS</li></Link>
                             </ul>
-                            <ul>
-                                <span>{currentTranslations.master}</span>
-                                <Link to={'/magistratura'}><li>{currentTranslations.master}</li></Link>
+                            <ul cmsKey="pages/home_page/Home/ul5">
+                                <span cmsKey="pages/home_page/Home/span8">{currentTranslations.master}</span>
+                                <Link cmsKey="pages/home_page/Home/Link18" to={'/magistratura'}><li cmsKey="pages/home_page/Home/li17">{currentTranslations.master}</li></Link>
                             </ul>
-                            <ul>
-                                <span>{currentTranslations.resources}</span>
-                                <Link to={'https://edu.utu-ranch.uz/'}><li>{currentTranslations.eLibrary}</li></Link>
-                                <Link to={'https://ranchjournal.uz/'}><li>{currentTranslations.jurnal}</li></Link>
+                            <ul cmsKey="pages/home_page/Home/ul6">
+                                <span cmsKey="pages/home_page/Home/span9">{currentTranslations.resources}</span>
+                                <Link cmsKey="pages/home_page/Home/Link19" to={'https://edu.utu-ranch.uz/'}><li cmsKey="pages/home_page/Home/li18">{currentTranslations.eLibrary}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link20" to={'https://ranchjournal.uz/'}><li cmsKey="pages/home_page/Home/li19">{currentTranslations.jurnal}</li></Link>
                             </ul>
-                            <ul>
-                                <span>{leng == 'uz' ? "E'lonlar" : leng == 'ru' ? "Объявления" : "Announcements"}</span>
-                                <Link to={`/elonlar`}><li>{leng == 'uz' ? "E'lonlar" : leng == 'ru' ? "Объявления" : "Announcements"}</li></Link>
-                                <Link to={'/qqk'}><li>{leng == 'uz' ? "Maqolalar" : leng == 'ru' ? "Статьи" : "Articles"}</li></Link>
+                            <ul cmsKey="pages/home_page/Home/ul7">
+                                <span cmsKey="pages/home_page/Home/span10">{leng == 'uz' ? "E'lonlar" : leng == 'ru' ? "Объявления" : "Announcements"}</span>
+                                <Link cmsKey="pages/home_page/Home/Link21" to={`/elonlar`}><li cmsKey="pages/home_page/Home/li20">{leng == 'uz' ? "E'lonlar" : leng == 'ru' ? "Объявления" : "Announcements"}</li></Link>
+                                <Link cmsKey="pages/home_page/Home/Link22" to={'/qqk'}><li cmsKey="pages/home_page/Home/li21">{leng == 'uz' ? "Maqolalar" : leng == 'ru' ? "Статьи" : "Articles"}</li></Link>
                             </ul>
                         </div>
-                        <button onClick={closeMenu} className={openMenu ? 'rightMenuCloseBtn btnAnim' : 'rightMenuCloseBtn noneBtn'}>
-                            <img src={nazadMenu} alt="" />
-                            <span><RxExit /></span>
+                        <button cmsKey="pages/home_page/Home/button5" onClick={closeMenu} className={openMenu ? 'rightMenuCloseBtn btnAnim' : 'rightMenuCloseBtn noneBtn'}>
+                            <img cmsKey="pages/home_page/Home/img6" src={nazadMenu} alt="" />
+                            <span cmsKey="pages/home_page/Home/span11"><RxExit cmsGraphic /></span>
                         </button>
                     </div>
                 </div>
             </div>
-            <div className="Home">
-                <div class="Home_title_png">
-                    <img className={leng == 'uz' ? "imgtop" : leng == 'en' ? "imgtop" : "imgRus"} src={leng == 'uz' ? haqiqat : leng == 'ru' ? title_ru : title_en} alt="Title Image" />
+            <div cmsKey="pages/home_page/Home/div10" className="Home">
+                <div cmsKey="pages/home_page/Home/div11" class="Home_title_png">
+                    <img cmsKey="pages/home_page/Home/img7" className={leng == 'uz' ? "imgtop" : leng == 'en' ? "imgtop" : "imgRus"} src={leng == 'uz' ? haqiqat : leng == 'ru' ? title_ru : title_en} alt="Title Image" />
                 </div>
-                <div className="Home_Images">
-                    <div className="Home_Images_userImg">
-                        <img src={shoir} alt="User" />
+                <div cmsKey="pages/home_page/Home/div12" className="Home_Images">
+                    <div cmsKey="pages/home_page/Home/div13" className="Home_Images_userImg">
+                        <img cmsKey="pages/home_page/Home/img8" src={shoir} alt="User" />
                         {/* <img className='kepSantaimg' src={kepSanat} alt="" /> */}
                     </div>
-                    <div className="Home_Images_ranchImage">
-                        <div className="Home_Images_ranchImage_after">
-                            <img src={ranchAfter} alt="Building Daytime" />
+                    <div cmsKey="pages/home_page/Home/div14" className="Home_Images_ranchImage">
+                        <div cmsKey="pages/home_page/Home/div15" className="Home_Images_ranchImage_after">
+                            <img cmsKey="pages/home_page/Home/img9" src={ranchAfter} alt="Building Daytime" />
                         </div>
-                        <div className="Home_Images_ranchImage_before">
-                            <img src={ranchBefore} alt="Building Nighttime" />
+                        <div cmsKey="pages/home_page/Home/div16" className="Home_Images_ranchImage_before">
+                            <img cmsKey="pages/home_page/Home/img10" src={ranchBefore} alt="Building Nighttime" />
                         </div>
                     </div>
-                    <div className="Home_Images_logo">
-                        <img src={ranchLogoReft1} alt="" />
-                        <img src={ranchLogoReft2} alt="" />
-                        <img src={ranchLogoReft3} alt="" />
+                    <div cmsKey="pages/home_page/Home/div17" className="Home_Images_logo">
+                        <img cmsKey="pages/home_page/Home/img11" src={ranchLogoReft1} alt="" />
+                        <img cmsKey="pages/home_page/Home/img12" src={ranchLogoReft2} alt="" />
+                        <img cmsKey="pages/home_page/Home/img13" src={ranchLogoReft3} alt="" />
                     </div>
                 </div>
-                <div className="headerContact">
-                    <div className="headerContact_contact">
-                        <div className="headerContact_contact_phone">
-                            <img src={operatorSmile} alt="" />
-                            <p>(62) 227 77 72</p>
+                <div cmsKey="pages/home_page/Home/div18" className="headerContact">
+                    <div cmsKey="pages/home_page/Home/div19" className="headerContact_contact">
+                        <div cmsKey="pages/home_page/Home/div20" className="headerContact_contact_phone">
+                            <img cmsKey="pages/home_page/Home/img14" src={operatorSmile} alt="" />
+                            <p cmsKey="pages/home_page/Home/p1">(62) 227 77 72</p>
                         </div>
-                        <div className="headerContact_contact_mIcon">
-                            <a href="https://www.instagram.com/utu_ranch?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><img src={instagramIcon} alt="" /></a>
-                            <a href="https://t.me/UTU_Ranch"><img src={telegramIcon} alt="" /></a>
-                            <a href="https://youtube.com/@uturanch?si=K0lmi49i4JRO74uc"><img src={youtubeIcon} alt="" /></a>
-                            <a href="mailto:university@utu-ranch.uz"><img src={mailIcon} alt="" /></a>
-                        </div>
-                    </div>
-                    <div className="headerContact_line"></div>
-                </div>
-            </div>
-            <div className="home_about_Con">
-                <div className="home_about">
-                    <p className="home_about_title">{currentTranslations.weHave}</p>
-                    <div className="home_about_about">
-                        <div className="home_about_about_left">
-                            <img src={ranchLogoReft1} alt="" />
-                            <img src={ranchLogoReft2} alt="" />
-                            <img src={ranchLogoReft3} alt="" />
-                        </div>
-                        <div className="home_about_about_main">
-                            <div>
-                                <span>180</span>
-                                <p className='home_about_about_main_thin'>{currentTranslations.teachers}</p>
-                            </div>
-                            <div>
-                                <span>40  </span>
-                                <p className='home_about_about_main_thin'>{currentTranslations.popularFields}</p>
-                            </div>
-                            <div>
-                                <span>7 124</span>
-                                <p className='home_about_about_main_thin'>{currentTranslations.coolStudents}</p>
-                            </div>
-                        </div>
-                        <div className="home_about_about_right">
-                            <img src={ranchLogoReft1} alt="" />
-                            <img src={ranchLogoReft2} alt="" />
-                            <img src={ranchLogoReft3} alt="" />
+                        <div cmsKey="pages/home_page/Home/div21" className="headerContact_contact_mIcon">
+                            <a cmsKey="pages/home_page/Home/a1" href="https://www.instagram.com/utu_ranch?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><img cmsKey="pages/home_page/Home/img15" src={instagramIcon} alt="" /></a>
+                            <a cmsKey="pages/home_page/Home/a2" href="https://t.me/UTU_Ranch"><img cmsKey="pages/home_page/Home/img16" src={telegramIcon} alt="" /></a>
+                            <a cmsKey="pages/home_page/Home/a3" href="https://youtube.com/@uturanch?si=K0lmi49i4JRO74uc"><img cmsKey="pages/home_page/Home/img17" src={youtubeIcon} alt="" /></a>
+                            <a cmsKey="pages/home_page/Home/a4" href="mailto:university@utu-ranch.uz"><img cmsKey="pages/home_page/Home/img18" src={mailIcon} alt="" /></a>
                         </div>
                     </div>
+                    <div cmsKey="pages/home_page/Home/div22" className="headerContact_line"></div>
                 </div>
             </div>
-            <div className="homeSwiper">
-                <p>{currentTranslations.studentLife}</p>
+            <div cmsKey="pages/home_page/Home/div23" className="home_about_Con">
+                <div cmsKey="pages/home_page/Home/div24" className="home_about">
+                    <p cmsKey="pages/home_page/Home/p2" className="home_about_title">{currentTranslations.weHave}</p>
+                    <div cmsKey="pages/home_page/Home/div25" className="home_about_about">
+                        <div cmsKey="pages/home_page/Home/div26" className="home_about_about_left">
+                            <img cmsKey="pages/home_page/Home/img19" src={ranchLogoReft1} alt="" />
+                            <img cmsKey="pages/home_page/Home/img20" src={ranchLogoReft2} alt="" />
+                            <img cmsKey="pages/home_page/Home/img21" src={ranchLogoReft3} alt="" />
+                        </div>
+                        <div cmsKey="pages/home_page/Home/div27" className="home_about_about_main">
+                            <div cmsKey="pages/home_page/Home/div28">
+                                <span cmsKey="pages/home_page/Home/span12">180</span>
+                                <p cmsKey="pages/home_page/Home/p3" className='home_about_about_main_thin'>{currentTranslations.teachers}</p>
+                            </div>
+                            <div cmsKey="pages/home_page/Home/div29">
+                                <span cmsKey="pages/home_page/Home/span13">40  </span>
+                                <p cmsKey="pages/home_page/Home/p4" className='home_about_about_main_thin'>{currentTranslations.popularFields}</p>
+                            </div>
+                            <div cmsKey="pages/home_page/Home/div30">
+                                <span cmsKey="pages/home_page/Home/span14">7 124</span>
+                                <p cmsKey="pages/home_page/Home/p5" className='home_about_about_main_thin'>{currentTranslations.coolStudents}</p>
+                            </div>
+                        </div>
+                        <div cmsKey="pages/home_page/Home/div31" className="home_about_about_right">
+                            <img cmsKey="pages/home_page/Home/img22" src={ranchLogoReft1} alt="" />
+                            <img cmsKey="pages/home_page/Home/img23" src={ranchLogoReft2} alt="" />
+                            <img cmsKey="pages/home_page/Home/img24" src={ranchLogoReft3} alt="" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div cmsKey="pages/home_page/Home/div32" className="homeSwiper">
+                <p cmsKey="pages/home_page/Home/p6">{currentTranslations.studentLife}</p>
                 {
                     images.length > 0 ? (
                         <HomeAboutSwiper item={images[0].contenttable} />
                     ) : null
                 }
             </div>
-            <Link className='instaLink' to={'https://www.instagram.com/utu_ranch?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=='}>
-                <div className="instaAnimation">
-                    <img src={instaEffect} alt="" />
-                    <img src={instagramIcon} alt="" />
-                    <p>@utu-ranch</p>
+            <Link cmsKey="pages/home_page/Home/Link23" className='instaLink' to={'https://www.instagram.com/utu_ranch?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=='}>
+                <div cmsKey="pages/home_page/Home/div33" className="instaAnimation">
+                    <img cmsKey="pages/home_page/Home/img25" src={instaEffect} alt="" />
+                    <img cmsKey="pages/home_page/Home/img26" src={instagramIcon} alt="" />
+                    <p cmsKey="pages/home_page/Home/p7">@utu-ranch</p>
                 </div>
             </Link>
-            <div className="home_zyafka">
-                <div className="home_zyafka_box">
-                    <div className="home_zyafka_box_rigth">
-                        <img src={usernot} alt="" />
+            <div cmsKey="pages/home_page/Home/div34" className="home_zyafka">
+                <div cmsKey="pages/home_page/Home/div35" className="home_zyafka_box">
+                    <div cmsKey="pages/home_page/Home/div36" className="home_zyafka_box_rigth">
+                        <img cmsKey="pages/home_page/Home/img27" src={usernot} alt="" />
                     </div>
-                    <div className="home_zyafka_box_left">
-                        <div className="home_zyafka_box_left_texts">
-                            <p>{currentTranslations.onlineAdmissionTitle}</p>
-                            <p>{currentTranslations.onlineAdmissionPrompt}</p>
+                    <div cmsKey="pages/home_page/Home/div37" className="home_zyafka_box_left">
+                        <div cmsKey="pages/home_page/Home/div38" className="home_zyafka_box_left_texts">
+                            <p cmsKey="pages/home_page/Home/p8">{currentTranslations.onlineAdmissionTitle}</p>
+                            <p cmsKey="pages/home_page/Home/p9">{currentTranslations.onlineAdmissionPrompt}</p>
                         </div>
-                        <Link to={'https://qabul.utu-ranch.uz'}>
-                            <button>{currentTranslations.submissionDocuments}</button>
+                        <Link cmsKey="pages/home_page/Home/Link24" to={'https://qabul.utu-ranch.uz'}>
+                            <button cmsKey="pages/home_page/Home/button6">{currentTranslations.submissionDocuments}</button>
                         </Link>
                     </div>
                 </div>
             </div>
-            <div className="resurce">
-                <div className="resurce_con">
-                    <p className="resurce_title">{currentTranslations.resources}</p>
-                    <div className="resurce_boxes">
-                        <div className="resurce_boxes_top">
-                            <Link to={"https://student.utu-ranch.uz/dashboard/login"}>
-                                <div className="resurce_boxes_top_box">
-                                    <p>HEMIS</p>
-                                    <img src="https://s3-alpha-sig.figma.com/img/512a/0505/509eebbaea4c6cfe063aeabf29f2af94?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=eQAvSF74ZHcQmtmUyACkLCRO~Lq2ezXcnj6upmxAL6p3drCAbqlwJ2aRnMIoJpooGeSqdgcWq7EpXMHdov6Pf3F0cFuOjVi2GxiGK4KH9Vb3NmraBaZBMhHCKgG9fRuD5~yVbt~OTVS-UJOu8G6yzyQz7t4ngwFypSAJuUqo9wsCLiGn1~SoIWlXWKSvHDBqLj0kKVVjVhR~FFp1KtMAeIM7qyqxo-vmCwE4Ns2DrK7P4YML4FfM2qN7HLDLzor1GXsqe9YJ5SjTOrchz9xKRJsySqFmTWhigi1s7DHpbvLgRUs9MkiOZgUlZ-cgUwZ9l0GnwRR~B4R31SrWLtwihw__" alt="" />
+            <div cmsKey="pages/home_page/Home/div39" className="resurce">
+                <div cmsKey="pages/home_page/Home/div40" className="resurce_con">
+                    <p cmsKey="pages/home_page/Home/p10" className="resurce_title">{currentTranslations.resources}</p>
+                    <div cmsKey="pages/home_page/Home/div41" className="resurce_boxes">
+                        <div cmsKey="pages/home_page/Home/div42" className="resurce_boxes_top">
+                            <Link cmsKey="pages/home_page/Home/Link25" to={"https://student.utu-ranch.uz/dashboard/login"}>
+                                <div cmsKey="pages/home_page/Home/div43" className="resurce_boxes_top_box">
+                                    <p cmsKey="pages/home_page/Home/p11">HEMIS</p>
+                                    <img cmsKey="pages/home_page/Home/img28" src="https://s3-alpha-sig.figma.com/img/512a/0505/509eebbaea4c6cfe063aeabf29f2af94?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=eQAvSF74ZHcQmtmUyACkLCRO~Lq2ezXcnj6upmxAL6p3drCAbqlwJ2aRnMIoJpooGeSqdgcWq7EpXMHdov6Pf3F0cFuOjVi2GxiGK4KH9Vb3NmraBaZBMhHCKgG9fRuD5~yVbt~OTVS-UJOu8G6yzyQz7t4ngwFypSAJuUqo9wsCLiGn1~SoIWlXWKSvHDBqLj0kKVVjVhR~FFp1KtMAeIM7qyqxo-vmCwE4Ns2DrK7P4YML4FfM2qN7HLDLzor1GXsqe9YJ5SjTOrchz9xKRJsySqFmTWhigi1s7DHpbvLgRUs9MkiOZgUlZ-cgUwZ9l0GnwRR~B4R31SrWLtwihw__" alt="" />
                                 </div>
                             </Link>
-                            <Link to={"https://edu.utu-ranch.uz/"}>
-                                <div className="resurce_boxes_top_box">
-                                    <p>{currentTranslations.eLibrary}</p>
+                            <Link cmsKey="pages/home_page/Home/Link26" to={"https://edu.utu-ranch.uz/"}>
+                                <div cmsKey="pages/home_page/Home/div44" className="resurce_boxes_top_box">
+                                    <p cmsKey="pages/home_page/Home/p12">{currentTranslations.eLibrary}</p>
                                 </div>
                             </Link>
-                            <Link to={"https://ranchjournal.uz/"}>
-                                <div className="resurce_boxes_top_box">
-                                    <p>{leng == 'uz' ? "Universitet ilmiy elektron jurnali" : leng == 'ru' ? "Научный электронный журнал университета" : "University scientific e-journal"}</p>
+                            <Link cmsKey="pages/home_page/Home/Link27" to={"https://ranchjournal.uz/"}>
+                                <div cmsKey="pages/home_page/Home/div45" className="resurce_boxes_top_box">
+                                    <p cmsKey="pages/home_page/Home/p13">{leng == 'uz' ? "Universitet ilmiy elektron jurnali" : leng == 'ru' ? "Научный электронный журнал университета" : "University scientific e-journal"}</p>
                                 </div>
                             </Link>
                         </div>
@@ -760,17 +760,17 @@ export default function Home() {
                     </div>
                 </div>
             </div>
-            <div className="newsTop">
-                <div className="newsTopTitle">
-                    <img className={leng == 'uz' ? "uznewsimg" : leng == 'ru' ? "runewsimg" : "ennewsimg"} src={leng == 'uz' ? news_uz : leng == 'ru' ? text50 : news_en} alt="" />
-                    <img src={text50Bbg} alt="" />
+            <div cmsKey="pages/home_page/Home/div46" className="newsTop">
+                <div cmsKey="pages/home_page/Home/div47" className="newsTopTitle">
+                    <img cmsKey="pages/home_page/Home/img29" className={leng == 'uz' ? "uznewsimg" : leng == 'ru' ? "runewsimg" : "ennewsimg"} src={leng == 'uz' ? news_uz : leng == 'ru' ? text50 : news_en} alt="" />
+                    <img cmsKey="pages/home_page/Home/img30" src={text50Bbg} alt="" />
                 </div>
             </div>
-            <div className="news">
-                <div className="sticky-element">
+            <div cmsKey="pages/home_page/Home/div48" className="news">
+                <div cmsKey="pages/home_page/Home/div49" className="sticky-element">
                     {/* Matn harflarini ajratib olish */}
                     {Array.from(newsTitle).map((char, index) => (
-                        <span
+                        <span cmsKey="pages/home_page/Home/span15" cmsItem={[(char?.id ?? char?.code ?? index)].join(".")}
                             key={index}
                             style={{
                                 WebkitTextFillColor: calculateColor(index),
@@ -781,82 +781,82 @@ export default function Home() {
                         </span>
                     ))}
                 </div>
-                <Link to={'/newsAll'}><button className='newsBtn'>{currentTranslations.moreNews}</button></Link>
-                <div className="news_content">
-                    <div className="news_content_boxes">
+                <Link cmsKey="pages/home_page/Home/Link28" to={'/newsAll'}><button cmsKey="pages/home_page/Home/button7" className='newsBtn'>{currentTranslations.moreNews}</button></Link>
+                <div cmsKey="pages/home_page/Home/div50" className="news_content">
+                    <div cmsKey="pages/home_page/Home/div51" className="news_content_boxes">
                         {newsData && newsData[0] ? (
-                            <Link to={`/news/${newsData[0].id}`}>
-                                <img
+                            <Link cmsKey="pages/home_page/Home/Link29" to={`/news/${newsData[0].id}`}>
+                                <img cmsKey="pages/home_page/Home/img31"
                                     src={newsData[0].image}
                                     alt={newsData[0][`title_${leng}`]}
                                 />
 
                             </Link>
                         ) : (
-                            <img src="NoneImg" alt="No Image Available" />
+                            <img cmsKey="pages/home_page/Home/img32" src="NoneImg" alt="No Image Available" />
                         )}
-                        <p className="news_content_boxes_title">
+                        <p cmsKey="pages/home_page/Home/p14" className="news_content_boxes_title">
                             {newsData && newsData[0] ? newsData[0][`title_${leng}`] : 'Default Title'}
                         </p>
-                        <div className="news_content_boxes_footer">
-                            <span>{newsData && newsData[0] ? newsData[0].created_at : "none date"}</span>
-                            <span><IoEyeSharp />{newsData && newsData[0] ? newsData[0].views : null}</span>
+                        <div cmsKey="pages/home_page/Home/div52" className="news_content_boxes_footer">
+                            <span cmsKey="pages/home_page/Home/span16">{newsData && newsData[0] ? newsData[0].created_at : "none date"}</span>
+                            <span cmsKey="pages/home_page/Home/span17"><IoEyeSharp cmsGraphic />{newsData && newsData[0] ? newsData[0].views : null}</span>
                         </div>
                     </div>
 
-                    <div className="news_content_boxes">
+                    <div cmsKey="pages/home_page/Home/div53" className="news_content_boxes">
                         {newsData && newsData[1] ? (
-                            <Link to={`/news/${newsData[1].id}`}>
-                                <img src={newsData[1].image} alt={newsData[1].title_uz} />
+                            <Link cmsKey="pages/home_page/Home/Link30" to={`/news/${newsData[1].id}`}>
+                                <img cmsKey="pages/home_page/Home/img33" src={newsData[1].image} alt={newsData[1].title_uz} />
                             </Link>
                         ) : (
-                            <img src="NoneImg" alt="No Image Available" />
+                            <img cmsKey="pages/home_page/Home/img34" src="NoneImg" alt="No Image Available" />
                         )}
-                        <p className="news_content_boxes_title">
+                        <p cmsKey="pages/home_page/Home/p15" className="news_content_boxes_title">
                             {newsData && newsData[1] ? newsData[1][`title_${leng}`] : 'Default Title'}
                         </p>
-                        <div className="news_content_boxes_footer">
-                            <span>{newsData && newsData[1] ? newsData[1].created_at : "none date"}</span>
-                            <span><IoEyeSharp />{newsData && newsData[1] ? newsData[1].views : null}</span>
+                        <div cmsKey="pages/home_page/Home/div54" className="news_content_boxes_footer">
+                            <span cmsKey="pages/home_page/Home/span18">{newsData && newsData[1] ? newsData[1].created_at : "none date"}</span>
+                            <span cmsKey="pages/home_page/Home/span19"><IoEyeSharp cmsGraphic />{newsData && newsData[1] ? newsData[1].views : null}</span>
                         </div>
                     </div>
-                    <div className="news_content_boxes">
+                    <div cmsKey="pages/home_page/Home/div55" className="news_content_boxes">
                         {newsData && newsData[2] ? (
-                            <Link to={`/news/${newsData[2].id}`}>
-                                <img src={newsData[2].image} alt={newsData[2].title_uz} />
+                            <Link cmsKey="pages/home_page/Home/Link31" to={`/news/${newsData[2].id}`}>
+                                <img cmsKey="pages/home_page/Home/img35" src={newsData[2].image} alt={newsData[2].title_uz} />
                             </Link>
                         ) : (
-                            <img src="NoneImg" alt="No Image Available" />
+                            <img cmsKey="pages/home_page/Home/img36" src="NoneImg" alt="No Image Available" />
                         )}
-                        <p className="news_content_boxes_title">
+                        <p cmsKey="pages/home_page/Home/p16" className="news_content_boxes_title">
                             {newsData && newsData[2] ? newsData[2][`title_${leng}`] : 'Default Title'}
                         </p>
-                        <div className="news_content_boxes_footer">
-                            <span>{newsData && newsData[2] ? newsData[2].created_at : "none date"}</span>
-                            <span><IoEyeSharp />{newsData && newsData[2] ? newsData[2].views : null}</span>
+                        <div cmsKey="pages/home_page/Home/div56" className="news_content_boxes_footer">
+                            <span cmsKey="pages/home_page/Home/span20">{newsData && newsData[2] ? newsData[2].created_at : "none date"}</span>
+                            <span cmsKey="pages/home_page/Home/span21"><IoEyeSharp cmsGraphic />{newsData && newsData[2] ? newsData[2].views : null}</span>
                         </div>
                     </div>
                 </div>
             </div>
-            <div className="study">
-                <p className="study_title">{currentTranslations.fieldsOfStudy}</p>
-                <div className="study_btnAnim">
+            <div cmsKey="pages/home_page/Home/div57" className="study">
+                <p cmsKey="pages/home_page/Home/p17" className="study_title">{currentTranslations.fieldsOfStudy}</p>
+                <div cmsKey="pages/home_page/Home/div58" className="study_btnAnim">
                     {textYonalish.map((group, groupIndex) => (
-                        <div key={groupIndex} className={`study_btnAnim_line${groupIndex % 2 === 0 ? '' : '_R'}`}>
+                        <div cmsKey="pages/home_page/Home/div59" cmsItem={[(group?.id ?? group?.code ?? groupIndex)].join(".")} key={groupIndex} className={`study_btnAnim_line${groupIndex % 2 === 0 ? '' : '_R'}`}>
                             {group.map((item, itemIndex) => (
-                                <button key={itemIndex}>
-                                    <img src={item.icon} alt="" />
+                                <button cmsKey="pages/home_page/Home/button8" cmsItem={[(group?.id ?? group?.code ?? groupIndex), (item?.id ?? item?.code ?? itemIndex)].join(".")} key={itemIndex}>
+                                    <img cmsKey="pages/home_page/Home/img37" cmsItem={[(group?.id ?? group?.code ?? groupIndex), (item?.id ?? item?.code ?? itemIndex)].join(".")} src={item.icon} alt="" />
                                     {item[leng]}
                                 </button>
                             ))}
                         </div>
                     ))}
                 </div>
-                <Link className="study_btnBottm" to={'/napravleniya'}><button>{currentTranslations.details}</button></Link>
+                <Link cmsKey="pages/home_page/Home/Link32" className="study_btnBottm" to={'/napravleniya'}><button cmsKey="pages/home_page/Home/button9">{currentTranslations.details}</button></Link>
             </div>
-            <div className="plan">
-                <div className="plan_video">
-                    <iframe
+            <div cmsKey="pages/home_page/Home/div60" className="plan">
+                <div cmsKey="pages/home_page/Home/div61" className="plan_video">
+                    <iframe cmsKey="pages/home_page/Home/iframe1"
                         width="560"
                         height="315"
                         src="https://www.youtube.com/embed/sy8lpKZPkp8" // to'g'ri 'embed' URL format
@@ -867,66 +867,66 @@ export default function Home() {
                         rel='0'
                     ></iframe>
                 </div>
-                <div className="plan_imageUn">
-                    <img src={unBg} alt="" />
-                    <img src={ranchBgRes} alt="" />
-                    <img src={unImg2} alt="" />
-                    <img src={ranchRes} alt="" />
+                <div cmsKey="pages/home_page/Home/div62" className="plan_imageUn">
+                    <img cmsKey="pages/home_page/Home/img38" src={unBg} alt="" />
+                    <img cmsKey="pages/home_page/Home/img39" src={ranchBgRes} alt="" />
+                    <img cmsKey="pages/home_page/Home/img40" src={unImg2} alt="" />
+                    <img cmsKey="pages/home_page/Home/img41" src={ranchRes} alt="" />
                 </div>
-                <div className="plan_indfos">
-                    <div className="plan_indfos_boxes">
-                        <div className="plan_indfos_box">
-                            <div className="plan_indfos_box_left">
-                                <h1>01</h1>
-                                <p>{currentTranslations.newCampusDevelopment}</p>
+                <div cmsKey="pages/home_page/Home/div63" className="plan_indfos">
+                    <div cmsKey="pages/home_page/Home/div64" className="plan_indfos_boxes">
+                        <div cmsKey="pages/home_page/Home/div65" className="plan_indfos_box">
+                            <div cmsKey="pages/home_page/Home/div66" className="plan_indfos_box_left">
+                                <h1 cmsKey="pages/home_page/Home/h12">01</h1>
+                                <p cmsKey="pages/home_page/Home/p18">{currentTranslations.newCampusDevelopment}</p>
                             </div>
-                            <div className="plan_indfos_box_right">
-                                <img src={plan1} alt="" />
-                                <img src={plan2} alt="" />
-                                <img src={plan3} alt="" />
-                                <img src={plan4} alt="" />
-                            </div>
-                        </div>
-                        <div className="plan_indfos_box">
-                            <div className="plan_indfos_box_left">
-                                <h1>02</h1>
-                                <p>{currentTranslations.sportsInfrastructure}</p>
-                            </div>
-                            <div className="plan_indfos_box_right">
-                                <img src={plan2} alt="" />
-                                <img src={plan1} alt="" />
-                                <img src={plan3} alt="" />
-                                <img src={plan4} alt="" />
+                            <div cmsKey="pages/home_page/Home/div67" className="plan_indfos_box_right">
+                                <img cmsKey="pages/home_page/Home/img42" src={plan1} alt="" />
+                                <img cmsKey="pages/home_page/Home/img43" src={plan2} alt="" />
+                                <img cmsKey="pages/home_page/Home/img44" src={plan3} alt="" />
+                                <img cmsKey="pages/home_page/Home/img45" src={plan4} alt="" />
                             </div>
                         </div>
-                        <div className="plan_indfos_box">
-                            <div className="plan_indfos_box_left">
-                                <h1>03</h1>
-                                <p>{currentTranslations.advancedTechLearning}</p>
+                        <div cmsKey="pages/home_page/Home/div68" className="plan_indfos_box">
+                            <div cmsKey="pages/home_page/Home/div69" className="plan_indfos_box_left">
+                                <h1 cmsKey="pages/home_page/Home/h13">02</h1>
+                                <p cmsKey="pages/home_page/Home/p19">{currentTranslations.sportsInfrastructure}</p>
                             </div>
-                            <div className="plan_indfos_box_right">
-                                <img src={plan3} alt="" />
-                                <img src={plan1} alt="" />
-                                <img src={plan2} alt="" />
-                                <img src={plan4} alt="" />
+                            <div cmsKey="pages/home_page/Home/div70" className="plan_indfos_box_right">
+                                <img cmsKey="pages/home_page/Home/img46" src={plan2} alt="" />
+                                <img cmsKey="pages/home_page/Home/img47" src={plan1} alt="" />
+                                <img cmsKey="pages/home_page/Home/img48" src={plan3} alt="" />
+                                <img cmsKey="pages/home_page/Home/img49" src={plan4} alt="" />
                             </div>
                         </div>
-                        <div className="plan_indfos_box">
-                            <div className="plan_indfos_box_left">
-                                <h1>04</h1>
-                                <p>{currentTranslations.internationalCooperation}</p>
+                        <div cmsKey="pages/home_page/Home/div71" className="plan_indfos_box">
+                            <div cmsKey="pages/home_page/Home/div72" className="plan_indfos_box_left">
+                                <h1 cmsKey="pages/home_page/Home/h14">03</h1>
+                                <p cmsKey="pages/home_page/Home/p20">{currentTranslations.advancedTechLearning}</p>
                             </div>
-                            <div className="plan_indfos_box_right">
-                                <img src={plan4} alt="" />
-                                <img src={plan1} alt="" />
-                                <img src={plan2} alt="" />
-                                <img src={plan3} alt="" />
+                            <div cmsKey="pages/home_page/Home/div73" className="plan_indfos_box_right">
+                                <img cmsKey="pages/home_page/Home/img50" src={plan3} alt="" />
+                                <img cmsKey="pages/home_page/Home/img51" src={plan1} alt="" />
+                                <img cmsKey="pages/home_page/Home/img52" src={plan2} alt="" />
+                                <img cmsKey="pages/home_page/Home/img53" src={plan4} alt="" />
+                            </div>
+                        </div>
+                        <div cmsKey="pages/home_page/Home/div74" className="plan_indfos_box">
+                            <div cmsKey="pages/home_page/Home/div75" className="plan_indfos_box_left">
+                                <h1 cmsKey="pages/home_page/Home/h15">04</h1>
+                                <p cmsKey="pages/home_page/Home/p21">{currentTranslations.internationalCooperation}</p>
+                            </div>
+                            <div cmsKey="pages/home_page/Home/div76" className="plan_indfos_box_right">
+                                <img cmsKey="pages/home_page/Home/img54" src={plan4} alt="" />
+                                <img cmsKey="pages/home_page/Home/img55" src={plan1} alt="" />
+                                <img cmsKey="pages/home_page/Home/img56" src={plan2} alt="" />
+                                <img cmsKey="pages/home_page/Home/img57" src={plan3} alt="" />
                             </div>
                         </div>
                     </div>
-                    <div className="plan_indfos_right">
+                    <div cmsKey="pages/home_page/Home/div77" className="plan_indfos_right">
                         {Array.from(newTitle2).map((char, index) => (
-                            <span
+                            <span cmsKey="pages/home_page/Home/span22" cmsItem={[(char?.id ?? char?.code ?? index)].join(".")}
                                 key={index}
                                 style={{
                                     WebkitTextFillColor: calculateColor2(index),
@@ -939,8 +939,8 @@ export default function Home() {
                     </div>
                 </div>
             </div>
-            <div className="partnor">
-                <p className="partnor_title">{currentTranslations.partners}</p>
+            <div cmsKey="pages/home_page/Home/div78" className="partnor">
+                <p cmsKey="pages/home_page/Home/p22" className="partnor_title">{currentTranslations.partners}</p>
                 <Swiper
                     spaceBetween={30}  // Slaydlar orasidagi masofa
                     slidesPerView={3}  // Bir vaqtning o'zida ko'rsatiladigan slaydlar soni
@@ -967,26 +967,26 @@ export default function Home() {
                 >
                     {dataPartNor.map((item, index) => (
                         <SwiperSlide key={index}>
-                            <Link to={item.url_link}>
-                                <img src={item.image} alt={item.name} />
+                            <Link cmsKey="pages/home_page/Home/Link33" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")} to={item.url_link}>
+                                <img cmsKey="pages/home_page/Home/img58" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")} src={item.image} alt={item.name} />
                             </Link>
                         </SwiperSlide>
                     ))}
                 </Swiper>
             </div>
-            <div className="footer">
-                <div className="map">
-                    <div className="mapForm">
-                        <p className="mapForm_title">{leng == 'uz' ? "Aloqa" : leng == 'ru' ? "Связаться" : "Contact"}</p>
-                        <a href=""><button><MdPhonelinkRing /> (62) 227 77 72</button></a>
-                        <a href=""><button><MdMailOutline /> university@utu-ranch.uz</button></a>
-                        <div className="mapForm_info">
-                            <p>{leng == 'uz' ? "Ish kunlari:" : leng == 'ru' ? "Рабочие дни:" : "Working days:"}</p>
-                            <p>{leng == 'uz' ? "Dushanba - Shanba:" : leng == 'ru' ? "Понедельник - Суббота:" : "Monday - Saturday:"} 9:00 - 18:00</p>
-                            <p>{leng == 'uz' ? "Yakshanba: dam olish" : leng == 'ru' ? "Воскресенье: Отдых" : "Sunday: Rest"}</p>
+            <div cmsKey="pages/home_page/Home/div79" className="footer">
+                <div cmsKey="pages/home_page/Home/div80" className="map">
+                    <div cmsKey="pages/home_page/Home/div81" className="mapForm">
+                        <p cmsKey="pages/home_page/Home/p23" className="mapForm_title">{leng == 'uz' ? "Aloqa" : leng == 'ru' ? "Связаться" : "Contact"}</p>
+                        <a cmsKey="pages/home_page/Home/a5" href=""><button cmsKey="pages/home_page/Home/button10"><MdPhonelinkRing cmsGraphic /> (62) 227 77 72</button></a>
+                        <a cmsKey="pages/home_page/Home/a6" href=""><button cmsKey="pages/home_page/Home/button11"><MdMailOutline cmsGraphic /> university@utu-ranch.uz</button></a>
+                        <div cmsKey="pages/home_page/Home/div82" className="mapForm_info">
+                            <p cmsKey="pages/home_page/Home/p24">{leng == 'uz' ? "Ish kunlari:" : leng == 'ru' ? "Рабочие дни:" : "Working days:"}</p>
+                            <p cmsKey="pages/home_page/Home/p25">{leng == 'uz' ? "Dushanba - Shanba:" : leng == 'ru' ? "Понедельник - Суббота:" : "Monday - Saturday:"} 9:00 - 18:00</p>
+                            <p cmsKey="pages/home_page/Home/p26">{leng == 'uz' ? "Yakshanba: dam olish" : leng == 'ru' ? "Воскресенье: Отдых" : "Sunday: Rest"}</p>
                         </div>
                     </div>
-                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Ac563d5ce2683af91dc5c32336920c183457c2dd841d04e5d4c2e6e76d86c2e11&amp;source=constructor" width="1140" height="600" frameborder="0"></iframe>
+                    <iframe cmsKey="pages/home_page/Home/iframe2" src="https://yandex.ru/map-widget/v1/?um=constructor%3Ac563d5ce2683af91dc5c32336920c183457c2dd841d04e5d4c2e6e76d86c2e11&amp;source=constructor" width="1140" height="600" frameborder="0"></iframe>
                 </div>
                 <Footer />
             </div>

@@ -20,36 +20,36 @@ const MenuBookIcon = "/static/media/menuBook.429b233c683352037094a9d1f29c7a75.sv
 export default function Diredu() {
   return (
     <>
-    <div className="studies">
-        <p className="studies_title">НАПРАВЛЕНИЯ ОБУЧЕНИЯ</p>
-        <div className="studies_btnAnim">
-            <div className="studies_btnAnim_line">
-                <button><img src={garphLine} alt="" />Экономика</button>
-                <button><img src={monyIcon} alt="" />Бухгалтерский учёт и аудит</button>
-                <button><img src={manageUserIcon} alt="" />Управление</button>
-                <button><img src={marketingIcon} alt="" />Маркетинг</button>
-                <button><img src={golobalIcon} alt="" />Филология и обучение языкам</button>
+    <div cmsKey="pages/directions_educaton_page/DirEdu/div1" className="studies">
+        <p cmsKey="pages/directions_educaton_page/DirEdu/p1" className="studies_title">НАПРАВЛЕНИЯ ОБУЧЕНИЯ</p>
+        <div cmsKey="pages/directions_educaton_page/DirEdu/div2" className="studies_btnAnim">
+            <div cmsKey="pages/directions_educaton_page/DirEdu/div3" className="studies_btnAnim_line">
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button1"><img cmsKey="pages/directions_educaton_page/DirEdu/img1" src={garphLine} alt="" />Экономика</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button2"><img cmsKey="pages/directions_educaton_page/DirEdu/img2" src={monyIcon} alt="" />Бухгалтерский учёт и аудит</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button3"><img cmsKey="pages/directions_educaton_page/DirEdu/img3" src={manageUserIcon} alt="" />Управление</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button4"><img cmsKey="pages/directions_educaton_page/DirEdu/img4" src={marketingIcon} alt="" />Маркетинг</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button5"><img cmsKey="pages/directions_educaton_page/DirEdu/img5" src={golobalIcon} alt="" />Филология и обучение языкам</button>
             </div>
-            <div className="studies_btnAnim_line_R">
-                <button><img src={headIcon} alt="" />Психология и педагогика дошкольного образования</button>
-                <button><img src={CalIcon} alt="" />Бухгалтерский учёт и аудит</button>
-                <button><img src={KiICon} alt="" />Компьютерная инженерия</button>
+            <div cmsKey="pages/directions_educaton_page/DirEdu/div4" className="studies_btnAnim_line_R">
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button6"><img cmsKey="pages/directions_educaton_page/DirEdu/img6" src={headIcon} alt="" />Психология и педагогика дошкольного образования</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button7"><img cmsKey="pages/directions_educaton_page/DirEdu/img7" src={CalIcon} alt="" />Бухгалтерский учёт и аудит</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button8"><img cmsKey="pages/directions_educaton_page/DirEdu/img8" src={KiICon} alt="" />Компьютерная инженерия</button>
             </div>
-            <div className="studies_btnAnim_line">
-                <button><img src={KbiIcon} alt="" />Инжиниринг кибербезопасности</button>
-                <button><img src={SetIcon} alt="" />Технология машиностроения, оборудование и автоматизация машиностроительного производства</button>
+            <div cmsKey="pages/directions_educaton_page/DirEdu/div5" className="studies_btnAnim_line">
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button9"><img cmsKey="pages/directions_educaton_page/DirEdu/img9" src={KbiIcon} alt="" />Инжиниринг кибербезопасности</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button10"><img cmsKey="pages/directions_educaton_page/DirEdu/img10" src={SetIcon} alt="" />Технология машиностроения, оборудование и автоматизация машиностроительного производства</button>
             </div>
-            <div className="studies_btnAnim_line_R">
-                <button><img src={CarIcon} alt="" />Оборудование и технология машиностроения</button>
-                <button><img src={BookIcon} alt="" />Начальное образование</button>
-                <button><img src={BankIcon} alt="" />Банковское дело и аудит</button>
-                <button><img src={enrgyIcon} alt="" />Электроэнергетика</button>
+            <div cmsKey="pages/directions_educaton_page/DirEdu/div6" className="studies_btnAnim_line_R">
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button11"><img cmsKey="pages/directions_educaton_page/DirEdu/img11" src={CarIcon} alt="" />Оборудование и технология машиностроения</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button12"><img cmsKey="pages/directions_educaton_page/DirEdu/img12" src={BookIcon} alt="" />Начальное образование</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button13"><img cmsKey="pages/directions_educaton_page/DirEdu/img13" src={BankIcon} alt="" />Банковское дело и аудит</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button14"><img cmsKey="pages/directions_educaton_page/DirEdu/img14" src={enrgyIcon} alt="" />Электроэнергетика</button>
             </div>
-            <div className="studies_btnAnim_line">
-                <button><img src={masterSetIcon} alt="" />Инженерия транспортных средств</button>
-                <button><img src={arrowBoxIcon} alt="" />Транспортная логистика</button>
-                <button><img src={BollIcon} alt="" />Спортивная деятельность</button>
-                <button><img src={MenuBookIcon} alt="" />Педагогика и психология</button>
+            <div cmsKey="pages/directions_educaton_page/DirEdu/div7" className="studies_btnAnim_line">
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button15"><img cmsKey="pages/directions_educaton_page/DirEdu/img15" src={masterSetIcon} alt="" />Инженерия транспортных средств</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button16"><img cmsKey="pages/directions_educaton_page/DirEdu/img16" src={arrowBoxIcon} alt="" />Транспортная логистика</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button17"><img cmsKey="pages/directions_educaton_page/DirEdu/img17" src={BollIcon} alt="" />Спортивная деятельность</button>
+                <button cmsKey="pages/directions_educaton_page/DirEdu/button18"><img cmsKey="pages/directions_educaton_page/DirEdu/img18" src={MenuBookIcon} alt="" />Педагогика и психология</button>
             </div>
         </div>
     </div>

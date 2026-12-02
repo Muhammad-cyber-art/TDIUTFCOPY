@@ -86,20 +86,20 @@ export default function Department() {
 
     return (
         <>
-            <div className="department">
+            <div cmsKey="pages/department/Department/div1" className="department">
                 <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
                 {
-                    data.map(item => (
-                        <div className="department_box">
-                            <div className="department_box_img">
-                                <img src={item.image} alt="" />
+                    data.map((item, cmsIndex0) => (
+                        <div cmsKey="pages/department/Department/div2" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="department_box">
+                            <div cmsKey="pages/department/Department/div3" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="department_box_img">
+                                <img cmsKey="pages/department/Department/img1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} src={item.image} alt="" />
                             </div>
-                            <div className="department_box_menu">
-                                <Link to={`/department/${item.id}`}><p className="department_box_menu_title">{item[`name_${leng}`]}</p></Link>
-                                <ul>
+                            <div cmsKey="pages/department/Department/div4" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="department_box_menu">
+                                <Link cmsKey="pages/department/Department/Link1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} to={`/department/${item.id}`}><p cmsKey="pages/department/Department/p1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="department_box_menu_title">{item[`name_${leng}`]}</p></Link>
+                                <ul cmsKey="pages/department/Department/ul1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}>
                                     {
-                                        item.children_kafedra.map(info => (
-                                            <Link to={`/department/${info.id}`}><li>{info[`name_${leng}`]}</li></Link>
+                                        item.children_kafedra.map((info, cmsIndex1) => (
+                                            <Link cmsKey="pages/department/Department/Link2" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0), (info?.id ?? info?.code ?? cmsIndex1)].join(".")} to={`/department/${info.id}`}><li cmsKey="pages/department/Department/li1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0), (info?.id ?? info?.code ?? cmsIndex1)].join(".")}>{info[`name_${leng}`]}</li></Link>
                                         ))
                                     }
                                 </ul>

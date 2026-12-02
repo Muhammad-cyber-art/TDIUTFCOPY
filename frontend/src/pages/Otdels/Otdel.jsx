@@ -86,27 +86,27 @@ export default function Otdel() {
 
     return (
         <>
-            <div className="Otdels">
+            <div cmsKey="pages/Otdels/Otdel/div1" className="Otdels">
                 <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
-                <div className="Otdels_boxes">
+                <div cmsKey="pages/Otdels/Otdel/div2" className="Otdels_boxes">
                     {
-                        otdels.map(otdel => (
-                            <div className="Otdels_box">
-                                <img src={otdel.image} alt="" />
-                                <div className="Otdels_box_infos">
-                                    <h2>{otdel[`otdel_name_${leng}`]}</h2>
-                                    <br />
-                                    <label htmlFor="">{leng == 'uz' ? "Bo'lim boshlig'i:" : leng == 'ru' ? "Начальник отдела:" : "Head of Department:"}</label>
-                                    <p>{otdel[`name_${leng}`]}</p>
-                                    <br />
-                                    <div className="Otdels_box_infos_contect">
-                                        <div>
-                                            <label htmlFor="">{leng == 'uz' ? "Kontakt:" : leng == 'ru' ? "Контакты:" : "Contacts:"}</label>
-                                            <p>{otdel.cantact}</p>
+                        otdels.map((otdel, cmsIndex0) => (
+                            <div cmsKey="pages/Otdels/Otdel/div3" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} className="Otdels_box">
+                                <img cmsKey="pages/Otdels/Otdel/img1" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} src={otdel.image} alt="" />
+                                <div cmsKey="pages/Otdels/Otdel/div4" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} className="Otdels_box_infos">
+                                    <h2 cmsKey="pages/Otdels/Otdel/h21" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")}>{otdel[`otdel_name_${leng}`]}</h2>
+                                    <br cmsKey="pages/Otdels/Otdel/br1" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} />
+                                    <label cmsKey="pages/Otdels/Otdel/label1" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} htmlFor="">{leng == 'uz' ? "Bo'lim boshlig'i:" : leng == 'ru' ? "Начальник отдела:" : "Head of Department:"}</label>
+                                    <p cmsKey="pages/Otdels/Otdel/p1" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")}>{otdel[`name_${leng}`]}</p>
+                                    <br cmsKey="pages/Otdels/Otdel/br2" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} />
+                                    <div cmsKey="pages/Otdels/Otdel/div5" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} className="Otdels_box_infos_contect">
+                                        <div cmsKey="pages/Otdels/Otdel/div6" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")}>
+                                            <label cmsKey="pages/Otdels/Otdel/label2" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} htmlFor="">{leng == 'uz' ? "Kontakt:" : leng == 'ru' ? "Контакты:" : "Contacts:"}</label>
+                                            <p cmsKey="pages/Otdels/Otdel/p2" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")}>{otdel.cantact}</p>
                                         </div>
-                                        <div>
-                                            <label htmlFor="">{leng == 'uz' ? "Email:" : leng == 'ru' ? "Электронная почта:" : ""}</label>
-                                            <p>{otdel.email}</p>
+                                        <div cmsKey="pages/Otdels/Otdel/div7" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")}>
+                                            <label cmsKey="pages/Otdels/Otdel/label3" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} htmlFor="">{leng == 'uz' ? "Email:" : leng == 'ru' ? "Электронная почта:" : ""}</label>
+                                            <p cmsKey="pages/Otdels/Otdel/p3" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")}>{otdel.email}</p>
                                         </div>
                                     </div>
                                     {(otdel[`otdel_name_${leng}`] && (
@@ -114,8 +114,8 @@ export default function Otdel() {
                                         otdel[`otdel_name_${leng}`].toLowerCase().includes('технич') ||
                                         otdel[`otdel_name_${leng}`].toLowerCase().includes('technical')
                                     )) && (
-                                        <div style={{ marginTop: 12 }}>
-                                            <a className="btn" href="/departments/technical/modular-guides">
+                                        <div cmsKey="pages/Otdels/Otdel/div8" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} style={{ marginTop: 12 }}>
+                                            <a cmsKey="pages/Otdels/Otdel/a1" cmsItem={[(otdel?.id ?? otdel?.code ?? cmsIndex0)].join(".")} className="btn" href="/departments/technical/modular-guides">
                                                 {leng == 'uz' ? 'Modul yo\'riqnomalari (Sillabuslar)' : leng == 'ru' ? 'Модульные руководства (Силлабусы)' : 'Modular Guides (Syllabi)'}
                                             </a>
                                         </div>

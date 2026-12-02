@@ -4,7 +4,7 @@ from django.http import FileResponse
 from django.urls import path, re_path
 from django.views.decorators.http import require_safe
 
-from content import views
+from content import editor, views
 from content.catalog import COLLECTIONS
 from content.models import Article, News
 
@@ -15,6 +15,11 @@ def frontend(request, **kwargs):
 
 
 urlpatterns = [
+    path("admin/editor/", editor.editor_entry, name="site_editor"),
+    path("backend/editor/config/", editor.configuration),
+    path("backend/editor/save/", editor.save_element),
+    path("backend/editor/upload/", editor.upload),
+    path("backend/editor/images/<int:pk>/", editor.image),
     path("admin/", admin.site.urls),
     *[path(f"backend/{route}/", views.collection, {"model": model}) for route, model in COLLECTIONS.items()],
     re_path(r"^backend/news/yangiliklar/(?P<pk>[0-9]+)/?$", views.detail, {"model": News}),

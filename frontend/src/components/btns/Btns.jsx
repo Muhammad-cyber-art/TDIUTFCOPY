@@ -9,10 +9,10 @@ export default function Btns({buttons , setActiveButton , activeButton}) {
 
     return (
         <>
-            <div className="btnHeader">
-                {buttons.map((item) => (
-                    <Link key={item.id} to={item.link}>
-                        <button
+            <div cmsKey="components/btns/Btns/div1" className="btnHeader">
+                {buttons.map((item, cmsIndex0) => (
+                    <Link cmsKey="components/btns/Btns/Link1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} key={item.id} to={item.link}>
+                        <button cmsKey="components/btns/Btns/button1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}
                             className={activeButton === item.id ? 'active' : ''}
                             onClick={() => setActiveButton(item.id)}
                         >

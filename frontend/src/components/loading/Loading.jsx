@@ -5,10 +5,10 @@ import ProgressBar from './ProgressBar';
 
 export default function Loading() {
     return (
-        <div className='loader'>
-            <div className="icon">
-                <img src={bookLoadignlogo} alt="" />
-                <img src={roudLoadingLogo} alt="" />
+        <div cmsKey="components/loading/Loading/div1" className='loader'>
+            <div cmsKey="components/loading/Loading/div2" className="icon">
+                <img cmsKey="components/loading/Loading/img1" src={bookLoadignlogo} alt="" />
+                <img cmsKey="components/loading/Loading/img2" src={roudLoadingLogo} alt="" />
             </div>
             <ProgressBar targetProgress={100}/>
         </div>

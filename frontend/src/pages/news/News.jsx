@@ -46,26 +46,26 @@ export default function News() {
   }, [id]);
 
   if (error) {
-    return <div>{error}</div>;
+    return <div cmsKey="pages/news/News/div1">{error}</div>;
   }
 
   if (!Array.isArray(newsData) || newsData.length === 0) {
-    return <div>Loading...</div>;
+    return <div cmsKey="pages/news/News/div2">Loading...</div>;
   }
 
   return (
-    <div className="news_page">
+    <div cmsKey="pages/news/News/div3" className="news_page">
       <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
-      {newsData.map(item => (
-        <div className="news_page_main" key={item.id}>
-          <div className="news_page_main_news">
-            <img src={item.image || 'path/to/default/image.png'} alt={item.title_uz || 'No Image'} />
-            <h4 className="title">{item[`title_${leng}`]}</h4>
-            <div className="date_view">
-              <p>{item.created_at}</p>
-              <span><IoEyeSharp />{item.views}</span>
+      {newsData.map((item, cmsIndex0) => (
+        <div cmsKey="pages/news/News/div4" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="news_page_main" key={item.id}>
+          <div cmsKey="pages/news/News/div5" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="news_page_main_news">
+            <img cmsKey="pages/news/News/img1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} src={item.image || 'path/to/default/image.png'} alt={item.title_uz || 'No Image'} />
+            <h4 cmsKey="pages/news/News/h41" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="title">{item[`title_${leng}`]}</h4>
+            <div cmsKey="pages/news/News/div6" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="date_view">
+              <p cmsKey="pages/news/News/p1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}>{item.created_at}</p>
+              <span cmsKey="pages/news/News/span1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}><IoEyeSharp cmsGraphic />{item.views}</span>
             </div>
-            <p dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item[`desc_${leng}`])}} className="desc"></p>
+            <p cmsKey="pages/news/News/p2" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item[`desc_${leng}`])}} className="desc"></p>
           </div>
         </div>
       ))}

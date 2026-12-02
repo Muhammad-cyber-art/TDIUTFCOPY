@@ -78,74 +78,74 @@ export default function Footer() {
     const currentTranslations = translations[leng];
 
     return (
-        <footer id="footer">
-            <div className="footerCon">
-                <img src={footerLogo} alt="Ranch logo" className="footer-logo" />
+        <footer cmsKey="components/footer/Footer/footer1" id="footer">
+            <div cmsKey="components/footer/Footer/div1" className="footerCon">
+                <img cmsKey="components/footer/Footer/img1" src={footerLogo} alt="Ranch logo" className="footer-logo" />
 
-                <h1 className="footer_h1_menu">{currentTranslations.university}</h1>
-                <ul className="footerUl">
-                    <Link to={'/about'}><li>{currentTranslations.about}</li></Link>
-                    <Link to={'/department'}><li>{currentTranslations.departments}</li></Link>
-                    <Link to={'/departments'}><li>{currentTranslations.centers}</li></Link>
-                    <Link to={'/rektorat'}><li>{currentTranslations.rectorate}</li></Link>
-                    <Link to={'/rules'}><li>{currentTranslations.rules}</li></Link>
-                    <Link to={'/rulesEtika'}><li>{currentTranslations.ethics}</li></Link>
-                    <Link to={'/regulation'}><li>{currentTranslations.charter}</li></Link>
+                <h1 cmsKey="components/footer/Footer/h11" className="footer_h1_menu">{currentTranslations.university}</h1>
+                <ul cmsKey="components/footer/Footer/ul1" className="footerUl">
+                    <Link cmsKey="components/footer/Footer/Link1" to={'/about'}><li cmsKey="components/footer/Footer/li1">{currentTranslations.about}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link2" to={'/department'}><li cmsKey="components/footer/Footer/li2">{currentTranslations.departments}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link3" to={'/departments'}><li cmsKey="components/footer/Footer/li3">{currentTranslations.centers}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link4" to={'/rektorat'}><li cmsKey="components/footer/Footer/li4">{currentTranslations.rectorate}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link5" to={'/rules'}><li cmsKey="components/footer/Footer/li5">{currentTranslations.rules}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link6" to={'/rulesEtika'}><li cmsKey="components/footer/Footer/li6">{currentTranslations.ethics}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link7" to={'/regulation'}><li cmsKey="components/footer/Footer/li7">{currentTranslations.charter}</li></Link>
                 </ul>
 
-                <h1 className="footer_h1_menu">{currentTranslations.news}</h1>
-                <ul className="footerUl">
-                    <Link to={'/newsAll'}><li>{currentTranslations.news}</li></Link>
-                    <Link to={'/publicNews'}><li>{currentTranslations.publicEvents}</li></Link>
-                    <Link to={'/newsUnversity'}><li>{currentTranslations.university}</li></Link>
-                    <Link to={'/xalqaroNews'}><li>{currentTranslations.internationalRelations}</li></Link>
+                <h1 cmsKey="components/footer/Footer/h12" className="footer_h1_menu">{currentTranslations.news}</h1>
+                <ul cmsKey="components/footer/Footer/ul2" className="footerUl">
+                    <Link cmsKey="components/footer/Footer/Link8" to={'/newsAll'}><li cmsKey="components/footer/Footer/li8">{currentTranslations.news}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link9" to={'/publicNews'}><li cmsKey="components/footer/Footer/li9">{currentTranslations.publicEvents}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link10" to={'/newsUnversity'}><li cmsKey="components/footer/Footer/li10">{currentTranslations.university}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link11" to={'/xalqaroNews'}><li cmsKey="components/footer/Footer/li11">{currentTranslations.internationalRelations}</li></Link>
                 </ul>
 
-                <h1 className="footer_h1_menu">{currentTranslations.abutrient}</h1>
-                <ul className="footerUl">
-                    <Link to={'/kunduzgi'}><li>{currentTranslations.fullTime}</li></Link> 
-                    <Link to={'https://qabul.utu-ranch.uz'}><li>{currentTranslations.onlineAdmission}</li></Link>
+                <h1 cmsKey="components/footer/Footer/h13" className="footer_h1_menu">{currentTranslations.abutrient}</h1>
+                <ul cmsKey="components/footer/Footer/ul3" className="footerUl">
+                    <Link cmsKey="components/footer/Footer/Link12" to={'/kunduzgi'}><li cmsKey="components/footer/Footer/li12">{currentTranslations.fullTime}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link13" to={'https://qabul.utu-ranch.uz'}><li cmsKey="components/footer/Footer/li13">{currentTranslations.onlineAdmission}</li></Link>
                 </ul>
 
-                <h1 className="footer_h1_menu">{currentTranslations.resources}</h1>
-                <ul className="footerUl">
-                    <Link to={'https://edu.utu-ranch.uz/'}><li>{currentTranslations.library}</li></Link>
-                    <Link to={'https://ranchjournal.uz/'}><li>{leng == 'uz' ? "Universitet ilmiy elektron jurnali" : leng == 'ru' ? "Научный электронный журнал университета" : "University scientific e-journal"}</li></Link>
+                <h1 cmsKey="components/footer/Footer/h14" className="footer_h1_menu">{currentTranslations.resources}</h1>
+                <ul cmsKey="components/footer/Footer/ul4" className="footerUl">
+                    <Link cmsKey="components/footer/Footer/Link14" to={'https://edu.utu-ranch.uz/'}><li cmsKey="components/footer/Footer/li14">{currentTranslations.library}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link15" to={'https://ranchjournal.uz/'}><li cmsKey="components/footer/Footer/li15">{leng == 'uz' ? "Universitet ilmiy elektron jurnali" : leng == 'ru' ? "Научный электронный журнал университета" : "University scientific e-journal"}</li></Link>
                 </ul>
 
-                <h1 className="footer_h1_menu">{leng == 'uz' ? "E'lonlar" : leng == 'ru' ? "Объявления" : "Announcements"}</h1>
-                <ul className="footerUl">
-                    <Link to={'/elonlar'}><li>{leng == 'uz' ? "E'lonlar" : leng == 'ru' ? "Объявления" : "Announcements"}</li></Link>
-                    <Link to={'/qqk'}><li>{leng == 'uz' ? "Maqolalar" : leng == 'ru' ? "Статьи" : "Articles"}</li></Link>
+                <h1 cmsKey="components/footer/Footer/h15" className="footer_h1_menu">{leng == 'uz' ? "E'lonlar" : leng == 'ru' ? "Объявления" : "Announcements"}</h1>
+                <ul cmsKey="components/footer/Footer/ul5" className="footerUl">
+                    <Link cmsKey="components/footer/Footer/Link16" to={'/elonlar'}><li cmsKey="components/footer/Footer/li16">{leng == 'uz' ? "E'lonlar" : leng == 'ru' ? "Объявления" : "Announcements"}</li></Link>
+                    <Link cmsKey="components/footer/Footer/Link17" to={'/qqk'}><li cmsKey="components/footer/Footer/li17">{leng == 'uz' ? "Maqolalar" : leng == 'ru' ? "Статьи" : "Articles"}</li></Link>
                 </ul>
             </div>
-            <div className='fixpost'>
-                <div className="footer-store-links">
-                    <div className='btnApp'>
-                        <a href="#">
-                            <img src={googlePlay} alt="Google Play Store" className="store-link" />
+            <div cmsKey="components/footer/Footer/div2" className='fixpost'>
+                <div cmsKey="components/footer/Footer/div3" className="footer-store-links">
+                    <div cmsKey="components/footer/Footer/div4" className='btnApp'>
+                        <a cmsKey="components/footer/Footer/a1" href="#">
+                            <img cmsKey="components/footer/Footer/img2" src={googlePlay} alt="Google Play Store" className="store-link" />
                         </a>
-                        <a href="#">
-                            <img src={AppleStore} alt="Apple App Store" className="store-link" />
+                        <a cmsKey="components/footer/Footer/a2" href="#">
+                            <img cmsKey="components/footer/Footer/img3" src={AppleStore} alt="Apple App Store" className="store-link" />
                         </a>
                     </div>
-                    <div className="store-links2">
-                        <img src={PhoneNumber} alt="phone number" />
-                        <Link to={'https://www.instagram.com/utu_ranch/'}>
-                            <img src={instaFooter} alt="Instagram" />
+                    <div cmsKey="components/footer/Footer/div5" className="store-links2">
+                        <img cmsKey="components/footer/Footer/img4" src={PhoneNumber} alt="phone number" />
+                        <Link cmsKey="components/footer/Footer/Link18" to={'https://www.instagram.com/utu_ranch/'}>
+                            <img cmsKey="components/footer/Footer/img5" src={instaFooter} alt="Instagram" />
                         </Link>
-                        <Link to={'https://t.me/UTU_Ranch'}>
-                            <img src={telegramFooter} alt="Telegram" />
+                        <Link cmsKey="components/footer/Footer/Link19" to={'https://t.me/UTU_Ranch'}>
+                            <img cmsKey="components/footer/Footer/img6" src={telegramFooter} alt="Telegram" />
                         </Link>
-                        <Link to={'https://www.youtube.com/@uturanch'}>
-                            <img src={youtubeFooter} alt="YouTube" />
+                        <Link cmsKey="components/footer/Footer/Link20" to={'https://www.youtube.com/@uturanch'}>
+                            <img cmsKey="components/footer/Footer/img7" src={youtubeFooter} alt="YouTube" />
                         </Link>
-                        <Link to={'https://mail.google.com/mail/u/0/#search/university%40utu-ranch.uz'}>
-                            <img src={emailFooter} alt="Email" />
+                        <Link cmsKey="components/footer/Footer/Link21" to={'https://mail.google.com/mail/u/0/#search/university%40utu-ranch.uz'}>
+                            <img cmsKey="components/footer/Footer/img8" src={emailFooter} alt="Email" />
                         </Link>
                     </div>
                 </div>
-                <hr id='hrborder' />
+                <hr cmsKey="components/footer/Footer/hr1" id='hrborder' />
             </div>
         </footer>
     );

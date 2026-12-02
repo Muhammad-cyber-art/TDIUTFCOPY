@@ -200,3 +200,40 @@ class DepartmentMember(OrderedContent):
 
     class Meta(OrderedContent.Meta):
         verbose_name = verbose_name_plural = "Kafedra xodimlari"
+
+
+class PageElement(models.Model):
+    scope = models.CharField("Sahifa", max_length=240)
+    language = models.CharField("Til", max_length=2)
+    slot = models.CharField("Element", max_length=480)
+    settings = models.JSONField("Sozlamalar", default=dict)
+    revision = models.PositiveIntegerField("Versiya", default=0)
+
+    class Meta:
+        verbose_name = "Sahifa elementi"
+        verbose_name_plural = "Sahifa elementlari"
+        constraints = [models.UniqueConstraint(fields=("scope", "language", "slot"), name="unique_page_element")]
+
+    def __str__(self):
+        return f"{self.scope} · {self.language} · {self.slot}"
+
+
+class ElementRevision(models.Model):
+    element = models.ForeignKey(PageElement, on_delete=models.PROTECT)
+    number = models.PositiveIntegerField("Versiya")
+    settings = models.JSONField("Saqlangan qiymatlar")
+    author = models.ForeignKey("auth.User", null=True, on_delete=models.SET_NULL)
+    created = models.DateTimeField("Vaqt", auto_now_add=True)
+
+    class Meta:
+        ordering = ("-created",)
+        verbose_name_plural = "Tahrirlar tarixi"
+
+
+class SiteImage(models.Model):
+    name = models.CharField("Fayl nomi", max_length=180)
+    data = models.BinaryField()
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name_plural = "Yuklangan rasmlar"

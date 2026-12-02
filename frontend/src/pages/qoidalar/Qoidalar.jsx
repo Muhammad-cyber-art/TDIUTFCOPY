@@ -71,18 +71,18 @@ const Qoidalar = () => {
     ])
 
     return (
-        <div className='qoidalar'>
-            <h1>{leng == 'uz' ? "Ta’lim tog‘risidagi hujjatlar" : leng == 'ru' ? "Ta’lim tog‘risidagi hujjatlar" : "Documents on education"}</h1>
+        <div cmsKey="pages/qoidalar/Qoidalar/div1" className='qoidalar'>
+            <h1 cmsKey="pages/qoidalar/Qoidalar/h11">{leng == 'uz' ? "Ta’lim tog‘risidagi hujjatlar" : leng == 'ru' ? "Ta’lim tog‘risidagi hujjatlar" : "Documents on education"}</h1>
             {
-                data.map(item => (
-                    <div className='qoidalar_box'>
-                        <span>{item.id}.</span>
-                        <p>{leng == 'uz' ? item.text : leng == 'ru' ? item.text : item.text_en}</p>
-                        <a href={item.url}>{item.url}</a>
+                data.map((item, cmsIndex0) => (
+                    <div cmsKey="pages/qoidalar/Qoidalar/div2" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className='qoidalar_box'>
+                        <span cmsKey="pages/qoidalar/Qoidalar/span1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}>{item.id}.</span>
+                        <p cmsKey="pages/qoidalar/Qoidalar/p1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}>{leng == 'uz' ? item.text : leng == 'ru' ? item.text : item.text_en}</p>
+                        <a cmsKey="pages/qoidalar/Qoidalar/a1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} href={item.url}>{item.url}</a>
                     </div>
                 ))
             }
-            <p></p>
+            <p cmsKey="pages/qoidalar/Qoidalar/p2"></p>
         </div>
     );
 };

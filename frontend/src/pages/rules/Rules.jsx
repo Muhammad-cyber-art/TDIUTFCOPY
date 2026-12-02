@@ -94,11 +94,11 @@ export default function Rules() {
 
     return (
         <>
-            <div className="rules">
+            <div cmsKey="pages/rules/Rules/div1" className="rules">
                 <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
                 {
-                    data.map(item => (
-                        <p className='rulesmaintext' dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item[`descriptions_${leng}`]) }}></p>
+                    data.map((item, cmsIndex0) => (
+                        <p cmsKey="pages/rules/Rules/p1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className='rulesmaintext' dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item[`descriptions_${leng}`]) }}></p>
                     ))
                 }
             </div>

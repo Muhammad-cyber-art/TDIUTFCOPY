@@ -63,7 +63,7 @@ const defaultFilters = {
 
 // --------- ИКОНКИ ---------
 const NoResultsIcon = () => (
-  <svg
+  <svg cmsKey="pages/Vacancy/Vacancy/svg1"
     width="60"
     height="60"
     fill="none"
@@ -80,7 +80,7 @@ const NoResultsIcon = () => (
   </svg>
 );
 const BackIcon = () => (
-  <svg
+  <svg cmsKey="pages/Vacancy/Vacancy/svg2"
     className="icon"
     fill="none"
     stroke="currentColor"
@@ -266,11 +266,11 @@ function ShadowRootContainer({ styleText, children }) {
   }, []);
 
   return (
-    <div ref={hostRef}>
+    <div cmsKey="pages/Vacancy/Vacancy/div1" ref={hostRef}>
       {shadowRef.current
         ? createPortal(
-            <div className="vacancy-root">
-              <style>{styleText}</style>
+            <div cmsKey="pages/Vacancy/Vacancy/div2" className="vacancy-root">
+              <style cmsKey="pages/Vacancy/Vacancy/style1">{styleText}</style>
               {children}
             </div>,
             shadowRef.current
@@ -289,14 +289,14 @@ export default function VacancyWidget({ initialData = defaultVacancies }) {
   const departments = useMemo(
     () => [
       "Barcha kafedralar",
-      ...Array.from(new Set(vacancies.map((v) => v.department))),
+      ...Array.from(new Set(vacancies.map((v, cmsIndex0) => v.department))),
     ],
     [vacancies]
   );
   const employmentTypes = useMemo(
     () => [
       "Har qanday bandlik",
-      ...Array.from(new Set(vacancies.map((v) => v.employmentType))),
+      ...Array.from(new Set(vacancies.map((v, cmsIndex0) => v.employmentType))),
     ],
     [vacancies]
   );
@@ -329,36 +329,36 @@ export default function VacancyWidget({ initialData = defaultVacancies }) {
 
   return (
     <ShadowRootContainer styleText={styles}>
-      <div
+      <div cmsKey="pages/Vacancy/Vacancy/div3"
         className="vacancy-page-container"
         role="region"
         aria-label="Universitet vakansiyalari"
       >
-        <div className="header-wrapper">
-          <button
+        <div cmsKey="pages/Vacancy/Vacancy/div4" className="header-wrapper">
+          <button cmsKey="pages/Vacancy/Vacancy/button1"
             onClick={handleGoBack}
             className="back-button"
             type="button"
             aria-label="Orqaga qaytish"
           >
             <BackIcon />
-            <span>Orqaga</span>
+            <span cmsKey="pages/Vacancy/Vacancy/span1">Orqaga</span>
           </button>
 
-          <h1 className="page-header">
-            Universitet <span>vakansiyalari</span>
+          <h1 cmsKey="pages/Vacancy/Vacancy/h11" className="page-header">
+            Universitet <span cmsKey="pages/Vacancy/Vacancy/span2">vakansiyalari</span>
           </h1>
         </div>
 
-        <div className="vacancy-layout">
-          <aside className="filters-panel" aria-labelledby="filters-heading">
-            <h2 id="filters-heading" className="filters-header">
+        <div cmsKey="pages/Vacancy/Vacancy/div5" className="vacancy-layout">
+          <aside cmsKey="pages/Vacancy/Vacancy/aside1" className="filters-panel" aria-labelledby="filters-heading">
+            <h2 cmsKey="pages/Vacancy/Vacancy/h21" id="filters-heading" className="filters-header">
               Filterlar
             </h2>
 
-            <div className="filter-group">
-              <label htmlFor="vacancy-department">Bo'lim yoki kafedra</label>
-              <select
+            <div cmsKey="pages/Vacancy/Vacancy/div6" className="filter-group">
+              <label cmsKey="pages/Vacancy/Vacancy/label1" htmlFor="vacancy-department">Bo'lim yoki kafedra</label>
+              <select cmsKey="pages/Vacancy/Vacancy/select1"
                 id="vacancy-department"
                 name="department"
                 className="filter-input"
@@ -367,17 +367,17 @@ export default function VacancyWidget({ initialData = defaultVacancies }) {
                   setFilters((f) => ({ ...f, department: e.target.value }))
                 }
               >
-                {departments.map((dep) => (
-                  <option key={dep} value={dep}>
+                {departments.map((dep, cmsIndex0) => (
+                  <option cmsKey="pages/Vacancy/Vacancy/option1" cmsItem={[(dep?.id ?? dep?.code ?? cmsIndex0)].join(".")} key={dep} value={dep}>
                     {dep}
                   </option>
                 ))}
               </select>
             </div>
 
-            <div className="filter-group">
-              <label htmlFor="vacancy-employmentType">Bandlik turi</label>
-              <select
+            <div cmsKey="pages/Vacancy/Vacancy/div7" className="filter-group">
+              <label cmsKey="pages/Vacancy/Vacancy/label2" htmlFor="vacancy-employmentType">Bandlik turi</label>
+              <select cmsKey="pages/Vacancy/Vacancy/select2"
                 id="vacancy-employmentType"
                 name="employmentType"
                 className="filter-input"
@@ -386,15 +386,15 @@ export default function VacancyWidget({ initialData = defaultVacancies }) {
                   setFilters((f) => ({ ...f, employmentType: e.target.value }))
                 }
               >
-                {employmentTypes.map((type) => (
-                  <option key={type} value={type}>
+                {employmentTypes.map((type, cmsIndex0) => (
+                  <option cmsKey="pages/Vacancy/Vacancy/option2" cmsItem={[(type?.id ?? type?.code ?? cmsIndex0)].join(".")} key={type} value={type}>
                     {type}
                   </option>
                 ))}
               </select>
             </div>
 
-            <button
+            <button cmsKey="pages/Vacancy/Vacancy/button2"
               className="reset-button"
               type="button"
               onClick={() => {
@@ -405,38 +405,38 @@ export default function VacancyWidget({ initialData = defaultVacancies }) {
             </button>
           </aside>
 
-          <main className="vacancy-list" aria-live="polite">
+          <main cmsKey="pages/Vacancy/Vacancy/main1" className="vacancy-list" aria-live="polite">
             {filteredVacancies.length > 0 ? (
               filteredVacancies.map((vacancy, index) => (
-                <article
+                <article cmsKey="pages/Vacancy/Vacancy/article1" cmsItem={[(vacancy?.id ?? vacancy?.code ?? index)].join(".")}
                   key={vacancy.id}
                   className="vacancy-card"
                   style={{ animationDelay: `${index * 100}ms` }}
                   aria-labelledby={`vacancy-title-${vacancy.id}`}
                 >
-                  <div className="card-header">
-                    <h3
+                  <div cmsKey="pages/Vacancy/Vacancy/div8" cmsItem={[(vacancy?.id ?? vacancy?.code ?? index)].join(".")} className="card-header">
+                    <h3 cmsKey="pages/Vacancy/Vacancy/h31" cmsItem={[(vacancy?.id ?? vacancy?.code ?? index)].join(".")}
                       id={`vacancy-title-${vacancy.id}`}
                       className="card-title"
                     >
                       {vacancy.title}
                     </h3>
-                    <div className="card-date">
+                    <div cmsKey="pages/Vacancy/Vacancy/div9" cmsItem={[(vacancy?.id ?? vacancy?.code ?? index)].join(".")} className="card-date">
                       {formatDate(vacancy.postedDate)}
                     </div>
                   </div>
-                  <p className="card-description">{vacancy.description}</p>
-                  <div className="card-tags">
-                    <span className="tag">{vacancy.department}</span>
-                    <span className="tag">{vacancy.employmentType}</span>
+                  <p cmsKey="pages/Vacancy/Vacancy/p1" cmsItem={[(vacancy?.id ?? vacancy?.code ?? index)].join(".")} className="card-description">{vacancy.description}</p>
+                  <div cmsKey="pages/Vacancy/Vacancy/div10" cmsItem={[(vacancy?.id ?? vacancy?.code ?? index)].join(".")} className="card-tags">
+                    <span cmsKey="pages/Vacancy/Vacancy/span3" cmsItem={[(vacancy?.id ?? vacancy?.code ?? index)].join(".")} className="tag">{vacancy.department}</span>
+                    <span cmsKey="pages/Vacancy/Vacancy/span4" cmsItem={[(vacancy?.id ?? vacancy?.code ?? index)].join(".")} className="tag">{vacancy.employmentType}</span>
                   </div>
                 </article>
               ))
             ) : (
-              <div className="no-vacancies" role="status">
+              <div cmsKey="pages/Vacancy/Vacancy/div11" className="no-vacancies" role="status">
                 <NoResultsIcon />
-                <h2>Vakansiyalar topilmadi</h2>
-                <p>Iltimos, boshqa filtrlarni tanlang.</p>
+                <h2 cmsKey="pages/Vacancy/Vacancy/h22">Vakansiyalar topilmadi</h2>
+                <p cmsKey="pages/Vacancy/Vacancy/p2">Iltimos, boshqa filtrlarni tanlang.</p>
               </div>
             )}
           </main>

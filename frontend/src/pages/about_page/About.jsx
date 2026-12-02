@@ -95,20 +95,20 @@ export default function About() {
 
     return (
         <>
-        <div className="aboutPage">
+        <div cmsKey="pages/about_page/About/div1" className="aboutPage">
             <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
             {
                 aboutData.map((item, index) => (
-                    <div key={index} className="aboutPage_main">
-                        <div className="aboutPage_main_logo">
-                            <img src={logoTop} alt="Logo Top" />
-                            <img src={logoMain} alt="Logo Main" />
+                    <div cmsKey="pages/about_page/About/div2" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")} key={index} className="aboutPage_main">
+                        <div cmsKey="pages/about_page/About/div3" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")} className="aboutPage_main_logo">
+                            <img cmsKey="pages/about_page/About/img1" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")} src={logoTop} alt="Logo Top" />
+                            <img cmsKey="pages/about_page/About/img2" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")} src={logoMain} alt="Logo Main" />
                         </div>
-                        <div className="aboutPage_main_title">
-                            <p>{item[`title_${leng}`]}</p>
+                        <div cmsKey="pages/about_page/About/div4" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")} className="aboutPage_main_title">
+                            <p cmsKey="pages/about_page/About/p1" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")}>{item[`title_${leng}`]}</p>
                             {/* <p>{leng == 'uz' ? "(rektor bayonoti)" : leng == 'ru' ? "(заявление ректора)" : "(rector's statement)"}</p> */}
                         </div>
-                        <p className='aboutPage_info' dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item[`desc_${leng}`]) }}></p>
+                        <p cmsKey="pages/about_page/About/p2" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")} className='aboutPage_info' dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item[`desc_${leng}`]) }}></p>
                     </div>
                 ))
             }

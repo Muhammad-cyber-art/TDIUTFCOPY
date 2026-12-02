@@ -199,145 +199,145 @@ export default function Navbar({ leng, setLeng }) {
   // }
 
   return (
-    <nav>
-      <div className="nav_left">
-        <Link to={"/"}>
-          <img src={logo} alt="Logo" />
+    <nav cmsKey="components/navbar/Navbar/nav1">
+      <div cmsKey="components/navbar/Navbar/div1" className="nav_left">
+        <Link cmsKey="components/navbar/Navbar/Link1" to={"/"}>
+          <img cmsKey="components/navbar/Navbar/img1" src={logo} alt="Logo" />
         </Link>
       </div>
-      <div className="nav_right">
-        <div className="menu_drops">
-          <div className="menu_drop">
-            <button
+      <div cmsKey="components/navbar/Navbar/div2" className="nav_right">
+        <div cmsKey="components/navbar/Navbar/div3" className="menu_drops">
+          <div cmsKey="components/navbar/Navbar/div4" className="menu_drop">
+            <button cmsKey="components/navbar/Navbar/button1"
               onClick={() => setIsOpen(isOpen !== 1 ? 1 : 0)}
               className="menu_drop_btn1"
             >
-              <p>{currentTranslations.university}</p>
-              <MdArrowDropDown />
+              <p cmsKey="components/navbar/Navbar/p1">{currentTranslations.university}</p>
+              <MdArrowDropDown cmsGraphic />
             </button>
             {isOpen === 1 && (
-              <div className="menu_panel">
-                <Link to={"/about"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.about}</p>
-                    <FaArrowRight />
+              <div cmsKey="components/navbar/Navbar/div5" className="menu_panel">
+                <Link cmsKey="components/navbar/Navbar/Link2" to={"/about"}>
+                  <button cmsKey="components/navbar/Navbar/button2" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p2">{currentTranslations.about}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/department"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.departments}</p>
-                    <FaArrowRight />
+                <Link cmsKey="components/navbar/Navbar/Link3" to={"/department"}>
+                  <button cmsKey="components/navbar/Navbar/button3" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p3">{currentTranslations.departments}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/departments"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.centers}</p>
-                    <FaArrowRight />
+                <Link cmsKey="components/navbar/Navbar/Link4" to={"/departments"}>
+                  <button cmsKey="components/navbar/Navbar/button4" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p4">{currentTranslations.centers}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/rektorat"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.rectorate}</p>
-                    <FaArrowRight />
+                <Link cmsKey="components/navbar/Navbar/Link5" to={"/rektorat"}>
+                  <button cmsKey="components/navbar/Navbar/button5" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p5">{currentTranslations.rectorate}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/rules"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.rules}</p>
-                    <FaArrowRight />
+                <Link cmsKey="components/navbar/Navbar/Link6" to={"/rules"}>
+                  <button cmsKey="components/navbar/Navbar/button6" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p6">{currentTranslations.rules}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/rulesEtika"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.ethics}</p>
-                    <FaArrowRight />
+                <Link cmsKey="components/navbar/Navbar/Link7" to={"/rulesEtika"}>
+                  <button cmsKey="components/navbar/Navbar/button7" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p7">{currentTranslations.ethics}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/regulation"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.charter}</p>
-                    <FaArrowRight />
+                <Link cmsKey="components/navbar/Navbar/Link8" to={"/regulation"}>
+                  <button cmsKey="components/navbar/Navbar/button8" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p8">{currentTranslations.charter}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/tashkiliytuzilmasi"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                <Link cmsKey="components/navbar/Navbar/Link9" to={"/tashkiliytuzilmasi"}>
+                  <button cmsKey="components/navbar/Navbar/button9" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p9">
                       {leng == "uz"
                         ? "Universitet tashkiliy tuzilmasi"
                         : leng == "ru"
                         ? "Cтруктура Университета"
                         : "Structure of the University"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/qoidalar"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                <Link cmsKey="components/navbar/Navbar/Link10" to={"/qoidalar"}>
+                  <button cmsKey="components/navbar/Navbar/button10" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p10">
                       {leng == "uz"
                         ? "Ta’lim tog‘risidagi hujjatlar"
                         : leng == "ru"
                         ? "Документы об образовании"
                         : "Educational documents"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link
+                <Link cmsKey="components/navbar/Navbar/Link11"
                   to={"/Vacancies"}
                 >
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                  <button cmsKey="components/navbar/Navbar/button11" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p11">
                       {leng == "uz"
                         ? "Vakansiyalar"
                         : leng == "ru"
                         ? "Вакансии"
                         : "Vacancies"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/newsAll"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                <Link cmsKey="components/navbar/Navbar/Link12" to={"/newsAll"}>
+                  <button cmsKey="components/navbar/Navbar/button12" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p12">
                       {leng == "uz"
                         ? "Yangiliklar"
                         : leng == "ru"
                         ? "Новости"
                         : "News"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
 
                 {/* Jamoat xizmatlari - child submenu */}
-                <div
+                <div cmsKey="components/navbar/Navbar/div6"
                   className="submenu_parent"
                   onMouseEnter={() => setSubOpen(true)}
                   onMouseLeave={() => setSubOpen(false)}
                 >
-                  <button>
-                    <p>{currentTranslations.publicServices}</p>
-                    <MdArrowDropDown />
+                  <button cmsKey="components/navbar/Navbar/button13">
+                    <p cmsKey="components/navbar/Navbar/p13">{currentTranslations.publicServices}</p>
+                    <MdArrowDropDown cmsGraphic />
                   </button>
                   {subOpen && (
-                    <div className="submenu_right">
-                      <Link to={"/TTJ"}>
-                        <button onClick={() => { setIsOpen(0); setSubOpen(false); }}>
-                          <p>{currentTranslations.dormitoryTTJ}</p>
-                          <FaArrowRight />
+                    <div cmsKey="components/navbar/Navbar/div7" className="submenu_right">
+                      <Link cmsKey="components/navbar/Navbar/Link13" to={"/TTJ"}>
+                        <button cmsKey="components/navbar/Navbar/button14" onClick={() => { setIsOpen(0); setSubOpen(false); }}>
+                          <p cmsKey="components/navbar/Navbar/p14">{currentTranslations.dormitoryTTJ}</p>
+                          <FaArrowRight cmsGraphic />
                         </button>
                       </Link>
-                      <Link to={"/XQQ"}>
-                        <button onClick={() => { setIsOpen(0); setSubOpen(false); }}>
-                          <p>{currentTranslations.womenCommittee}</p>
-                          <FaArrowRight />
+                      <Link cmsKey="components/navbar/Navbar/Link14" to={"/XQQ"}>
+                        <button cmsKey="components/navbar/Navbar/button15" onClick={() => { setIsOpen(0); setSubOpen(false); }}>
+                          <p cmsKey="components/navbar/Navbar/p15">{currentTranslations.womenCommittee}</p>
+                          <FaArrowRight cmsGraphic />
                         </button>
                       </Link>
-                      <Link to={"/YPK"}>
-                        <button onClick={() => { setIsOpen(0); setSubOpen(false); }}>
-                          <p>{currentTranslations.youngPsychClub}</p>
-                          <FaArrowRight />
+                      <Link cmsKey="components/navbar/Navbar/Link15" to={"/YPK"}>
+                        <button cmsKey="components/navbar/Navbar/button16" onClick={() => { setIsOpen(0); setSubOpen(false); }}>
+                          <p cmsKey="components/navbar/Navbar/p16">{currentTranslations.youngPsychClub}</p>
+                          <FaArrowRight cmsGraphic />
                         </button>
                       </Link>
                     </div>
@@ -346,16 +346,16 @@ export default function Navbar({ leng, setLeng }) {
               </div>
             )}
           </div>
-          <div className="menu_drop">
-            <button
+          <div cmsKey="components/navbar/Navbar/div8" className="menu_drop">
+            <button cmsKey="components/navbar/Navbar/button17"
               onClick={() => setIsOpen(isOpen !== 2 ? 2 : 0)}
               className="menu_drop_btn1"
             >
-              <p>{currentTranslations.abutrient}</p>
-              <MdArrowDropDown />
+              <p cmsKey="components/navbar/Navbar/p17">{currentTranslations.abutrient}</p>
+              <MdArrowDropDown cmsGraphic />
             </button>
             {isOpen === 2 && (
-              <div>
+              <div cmsKey="components/navbar/Navbar/div9">
                 {/* <Link to={"/fakultet"}>
                   <button onClick={() => setIsOpen(0)}>
                     <p>
@@ -365,244 +365,244 @@ export default function Navbar({ leng, setLeng }) {
                         ? "Факультеты"
                         : "Faculties"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link> */}
-                <Link to={"/kunduzgi"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.fullTime}</p>
-                    <FaArrowRight />
+                <Link cmsKey="components/navbar/Navbar/Link16" to={"/kunduzgi"}>
+                  <button cmsKey="components/navbar/Navbar/button18" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p18">{currentTranslations.fullTime}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"https://qabul.utu-ranch.uz/"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.onlineAdmission}</p>
-                    <FaArrowRight />
+                <Link cmsKey="components/navbar/Navbar/Link17" to={"https://qabul.utu-ranch.uz/"}>
+                  <button cmsKey="components/navbar/Navbar/button19" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p19">{currentTranslations.onlineAdmission}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
               </div>
             )}
           </div>
-          <div className="menu_drop">
-            <button
+          <div cmsKey="components/navbar/Navbar/div10" className="menu_drop">
+            <button cmsKey="components/navbar/Navbar/button20"
               onClick={() => setIsOpen(isOpen !== 3 ? 3 : 0)}
               className="menu_drop_btn1"
             >
-              <p>{currentTranslations.master}</p>
-              <MdArrowDropDown />
+              <p cmsKey="components/navbar/Navbar/p20">{currentTranslations.master}</p>
+              <MdArrowDropDown cmsGraphic />
             </button>
             {isOpen === 3 && (
-              <div>
-                <Link to={"/magistratura"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.master}</p>
-                    <FaArrowRight />
+              <div cmsKey="components/navbar/Navbar/div11">
+                <Link cmsKey="components/navbar/Navbar/Link18" to={"/magistratura"}>
+                  <button cmsKey="components/navbar/Navbar/button21" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p21">{currentTranslations.master}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link
+                <Link cmsKey="components/navbar/Navbar/Link19"
                   to={
                     "https://docs.google.com/forms/d/e/1FAIpQLSc-46WYp8t2Q2IWAZSd19tW_hJigel2FhzFIdX2pFdxkA-FGQ/viewform?usp=header"
                   }
                 >
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                  <button cmsKey="components/navbar/Navbar/button22" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p22">
                       {leng == "uz"
                         ? "Magistratura uchun so‘rovnoma"
                         : leng == "ru"
                         ? "Опросник для магистратуры"
                         : "Survey for Master's degree"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
               </div>
             )}
           </div>
-          <div className="menu_drop">
-            <button
+          <div cmsKey="components/navbar/Navbar/div12" className="menu_drop">
+            <button cmsKey="components/navbar/Navbar/button23"
               onClick={() => setIsOpen(isOpen !== 4 ? 4 : 0)}
               className="menu_drop_btn1"
             >
-              <p>{currentTranslations.resources}</p>
-              <MdArrowDropDown />
+              <p cmsKey="components/navbar/Navbar/p23">{currentTranslations.resources}</p>
+              <MdArrowDropDown cmsGraphic />
             </button>
             {isOpen === 4 && (
-              <div>
-                <Link to={"https://edu.utu-ranch.uz"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.library}</p>
-                    <FaArrowRight />
+              <div cmsKey="components/navbar/Navbar/div13">
+                <Link cmsKey="components/navbar/Navbar/Link20" to={"https://edu.utu-ranch.uz"}>
+                  <button cmsKey="components/navbar/Navbar/button24" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p24">{currentTranslations.library}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"https://ranchjournal.uz"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>{currentTranslations.jurnal}</p>
-                    <FaArrowRight />
+                <Link cmsKey="components/navbar/Navbar/Link21" to={"https://ranchjournal.uz"}>
+                  <button cmsKey="components/navbar/Navbar/button25" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p25">{currentTranslations.jurnal}</p>
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
               </div>
             )}
           </div>
-          <div className="menu_drop">
-            <button
+          <div cmsKey="components/navbar/Navbar/div14" className="menu_drop">
+            <button cmsKey="components/navbar/Navbar/button26"
               onClick={() => setIsOpen(isOpen !== 5 ? 5 : 0)}
               className="menu_drop_btn1"
             >
-              <p>
+              <p cmsKey="components/navbar/Navbar/p26">
                 {leng == "uz"
                   ? "E'lonlar"
                   : leng == "ru"
                   ? "Объявления"
                   : "Announcements"}
               </p>
-              <MdArrowDropDown />
+              <MdArrowDropDown cmsGraphic />
             </button>
             {isOpen === 5 && (
-              <div>
-                <Link to={"https://tdkongre.com/en/"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+              <div cmsKey="components/navbar/Navbar/div15">
+                <Link cmsKey="components/navbar/Navbar/Link22" to={"https://tdkongre.com/en/"}>
+                  <button cmsKey="components/navbar/Navbar/button27" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p27">
                       {leng == "uz"
                         ? "Konferensiya"
                         : leng == "ru"
                         ? "Конференция"
                         : "Conference"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/elonlar"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                <Link cmsKey="components/navbar/Navbar/Link23" to={"/elonlar"}>
+                  <button cmsKey="components/navbar/Navbar/button28" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p28">
                       {leng == "uz"
                         ? "E'lonlar"
                         : leng == "ru"
                         ? "Объявления"
                         : "Announcements"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"/qqk"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                <Link cmsKey="components/navbar/Navbar/Link24" to={"/qqk"}>
+                  <button cmsKey="components/navbar/Navbar/button29" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p29">
                       {leng == "uz"
                         ? "Maqolalar"
                         : leng == "ru"
                         ? "Статьи"
                         : "Articles"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
               </div>
             )}
           </div>
-          <div className="menu_drop">
-            <button
+          <div cmsKey="components/navbar/Navbar/div16" className="menu_drop">
+            <button cmsKey="components/navbar/Navbar/button30"
               onClick={() => setIsOpen(isOpen !== 6 ? 6 : 0)}
               className="menu_drop_btn1"
             >
-              <p>
+              <p cmsKey="components/navbar/Navbar/p30">
                 {leng == "uz"
                   ? "Xalqaro hamkorlik"
                   : leng == "ru"
                   ? "Международное сотрудничество"
                   : "International Cooperation"}
               </p>
-              <MdArrowDropDown />
+              <MdArrowDropDown cmsGraphic />
             </button>
             {isOpen === 6 && (
-              <div>
-                <Link to={"https://international.utu-ranch.uz/mobility"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+              <div cmsKey="components/navbar/Navbar/div17">
+                <Link cmsKey="components/navbar/Navbar/Link25" to={"https://international.utu-ranch.uz/mobility"}>
+                  <button cmsKey="components/navbar/Navbar/button31" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p31">
                       {leng == "uz"
                         ? "Xalqaro hamkorlik"
                         : leng == "ru"
                         ? "Международное сотрудничество"
                         : "International Cooperation"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
               </div>
             )}
           </div>
-          <div className="menu_drop">
-            <button
+          <div cmsKey="components/navbar/Navbar/div18" className="menu_drop">
+            <button cmsKey="components/navbar/Navbar/button32"
               onClick={() => setIsOpen(isOpen !== 7 ? 7 : 0)}
               className="menu_drop_btn1"
             >
-              <p>
+              <p cmsKey="components/navbar/Navbar/p32">
                 {leng == "uz"
                   ? "So'rovnomalar"
                   : leng == "ru"
                   ? "Опросы"
                   : "Survey for students"}
               </p>
-              <MdArrowDropDown />
+              <MdArrowDropDown cmsGraphic />
             </button>
             {isOpen === 7 && (
-              <div>
-                <Link to={"https://docs.google.com/forms/d/e/1FAIpQLSflIDfeD-tyQ70reZTWFnoY7Ne-za3sy7RvMdlUnk50EbVFow/viewform?usp=header"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+              <div cmsKey="components/navbar/Navbar/div19">
+                <Link cmsKey="components/navbar/Navbar/Link26" to={"https://docs.google.com/forms/d/e/1FAIpQLSflIDfeD-tyQ70reZTWFnoY7Ne-za3sy7RvMdlUnk50EbVFow/viewform?usp=header"}>
+                  <button cmsKey="components/navbar/Navbar/button33" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p33">
                       {leng == "uz"
                         ? "Iqtisodiyot fakulteti"
                         : leng == "ru"
                         ? "Факультет экономики"
                         : "Economics Faculty"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"https://docs.google.com/forms/d/e/1FAIpQLSdM9_vEUyRSfzkxx1mu117XZjcBKLh86rI2qE51AkMcEjlK_Q/viewform?usp=header"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                <Link cmsKey="components/navbar/Navbar/Link27" to={"https://docs.google.com/forms/d/e/1FAIpQLSdM9_vEUyRSfzkxx1mu117XZjcBKLh86rI2qE51AkMcEjlK_Q/viewform?usp=header"}>
+                  <button cmsKey="components/navbar/Navbar/button34" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p34">
                       {leng == "uz"
                         ? "Pedagogika va filologiya fakulteti"
                         : leng == "ru"
                         ? "Факультет педагогики и филологии"
                         : "Faculty of Pedagogy and Philology"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"https://docs.google.com/forms/d/e/1FAIpQLScnVUuIE-ugnp2qJQDiKoIRpxPNgd1VNeZfANgzt5LC8LXS-w/viewform?usp=header"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                <Link cmsKey="components/navbar/Navbar/Link28" to={"https://docs.google.com/forms/d/e/1FAIpQLScnVUuIE-ugnp2qJQDiKoIRpxPNgd1VNeZfANgzt5LC8LXS-w/viewform?usp=header"}>
+                  <button cmsKey="components/navbar/Navbar/button35" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p35">
                       {leng == "uz"
                         ? "Innovatsion texnologiyalar fakulteti"
                         : leng == "ru"
                         ? "Факультет инновационных технологий"
                         : "Faculty of Innovative Technologies"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"https://docs.google.com/forms/d/1wEC8lwRm7Dajeh4Vtz5RUB8Nv4vRmdkWBuUMeJKb5AI/edit?pli=1"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                <Link cmsKey="components/navbar/Navbar/Link29" to={"https://docs.google.com/forms/d/1wEC8lwRm7Dajeh4Vtz5RUB8Nv4vRmdkWBuUMeJKb5AI/edit?pli=1"}>
+                  <button cmsKey="components/navbar/Navbar/button36" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p36">
                       {leng == "uz"
                         ? "Tibbyot fanlari fakulteti 1"
                         : leng == "ru"
                         ? "Факультет инновационных технологий 1"
                         : "Faculty of Medical Sciences 1"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
-                <Link to={"https://docs.google.com/forms/d/e/1FAIpQLSfn5FON1hghOofpZ-XVoVBnpN4wuszp48BriY0YSX0VUhdxSQ/viewform?usp=header"}>
-                  <button onClick={() => setIsOpen(0)}>
-                    <p>
+                <Link cmsKey="components/navbar/Navbar/Link30" to={"https://docs.google.com/forms/d/e/1FAIpQLSfn5FON1hghOofpZ-XVoVBnpN4wuszp48BriY0YSX0VUhdxSQ/viewform?usp=header"}>
+                  <button cmsKey="components/navbar/Navbar/button37" onClick={() => setIsOpen(0)}>
+                    <p cmsKey="components/navbar/Navbar/p37">
                       {leng == "uz"
                         ? "Tibbiyot fanlari fakulteti 2"
                         : leng == "ru"
                         ? "Факультет инновационных технологий 2"
                         : "Faculty of Medical Sciences 2"}
                     </p>
-                    <FaArrowRight />
+                    <FaArrowRight cmsGraphic />
                   </button>
                 </Link>
               </div>
@@ -610,36 +610,36 @@ export default function Navbar({ leng, setLeng }) {
           </div>
         </div>
 
-        <div className="search">
-          <button>
-            <MdSearch />
+        <div cmsKey="components/navbar/Navbar/div20" className="search">
+          <button cmsKey="components/navbar/Navbar/button38">
+            <MdSearch cmsGraphic />
           </button>
         </div>
 
-        <div className="langugeSelect">
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            <p>{languageLabels[leng]}</p> <MdArrowDropDown />
+        <div cmsKey="components/navbar/Navbar/div21" className="langugeSelect">
+          <button cmsKey="components/navbar/Navbar/button39" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <p cmsKey="components/navbar/Navbar/p38">{languageLabels[leng]}</p> <MdArrowDropDown cmsGraphic />
           </button>
           {isMenuOpen && (
-            <div className="langugeSelect_menu">
-              <button onClick={() => handleLanguageChange("uz")}>
-                <img />
-                O‘zbekcha <img src={uzFlag} alt="" />{" "}
+            <div cmsKey="components/navbar/Navbar/div22" className="langugeSelect_menu">
+              <button cmsKey="components/navbar/Navbar/button40" onClick={() => handleLanguageChange("uz")}>
+                <img cmsKey="components/navbar/Navbar/img2" />
+                O‘zbekcha <img cmsKey="components/navbar/Navbar/img3" src={uzFlag} alt="" />{" "}
               </button>
-              <button onClick={() => handleLanguageChange("ru")}>
-                <img src="" />
-                Русский <img src={ruFlag} alt="" />{" "}
+              <button cmsKey="components/navbar/Navbar/button41" onClick={() => handleLanguageChange("ru")}>
+                <img cmsKey="components/navbar/Navbar/img4" src="" />
+                Русский <img cmsKey="components/navbar/Navbar/img5" src={ruFlag} alt="" />{" "}
               </button>
-              <button onClick={() => handleLanguageChange("en")}>
-                <img />
-                English <img src={enFLag} alt="" />{" "}
+              <button cmsKey="components/navbar/Navbar/button42" onClick={() => handleLanguageChange("en")}>
+                <img cmsKey="components/navbar/Navbar/img6" />
+                English <img cmsKey="components/navbar/Navbar/img7" src={enFLag} alt="" />{" "}
               </button>
             </div>
           )}
         </div>
-        <Link to={"https://student.utu-ranch.uz/dashboard/login"}>
-          <button className="login">
-            <p>
+        <Link cmsKey="components/navbar/Navbar/Link31" to={"https://student.utu-ranch.uz/dashboard/login"}>
+          <button cmsKey="components/navbar/Navbar/button43" className="login">
+            <p cmsKey="components/navbar/Navbar/p39">
               {leng === "uz"
                 ? "Kirish"
                 : leng === "ru"
@@ -648,8 +648,8 @@ export default function Navbar({ leng, setLeng }) {
                 ? "Login"
                 : null}
             </p>
-            <div>
-              <img src={userIcon} alt="User Icon" />
+            <div cmsKey="components/navbar/Navbar/div23">
+              <img cmsKey="components/navbar/Navbar/img8" src={userIcon} alt="User Icon" />
             </div>
           </button>
         </Link>

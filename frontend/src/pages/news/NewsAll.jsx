@@ -75,30 +75,30 @@ export default function NewsAll() {
     }
 
     return (
-        <div className="newsAll">
+        <div cmsKey="pages/news/NewsAll/div1" className="newsAll">
             <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
-            <p className="newsAll_title">
+            <p cmsKey="pages/news/NewsAll/p1" className="newsAll_title">
                 {leng === 'uz' ? "Ko'proq yangiliklar" : leng === 'ru' ? "Больше новостей" : "More news"}
             </p>
-            <div className="newsAll_main">
-                {newsData.map((item) => (
-                    <div className="moreNews_main_news" key={item.id}>
-                        <img src={item.image} alt="" />
-                        <Link to={`/news/${item.id}`}>
-                            <p className="title">{item[`title_${leng}`]?.slice(0, 100)}...</p>
+            <div cmsKey="pages/news/NewsAll/div2" className="newsAll_main">
+                {newsData.map((item, cmsIndex0) => (
+                    <div cmsKey="pages/news/NewsAll/div3" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="moreNews_main_news" key={item.id}>
+                        <img cmsKey="pages/news/NewsAll/img1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} src={item.image} alt="" />
+                        <Link cmsKey="pages/news/NewsAll/Link1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} to={`/news/${item.id}`}>
+                            <p cmsKey="pages/news/NewsAll/p2" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="title">{item[`title_${leng}`]?.slice(0, 100)}...</p>
                         </Link>
-                        <div className="date_view">
-                            <p>{item.created_at}</p>
-                            <span>
-                                <IoEyeSharp /> {item.views}
+                        <div cmsKey="pages/news/NewsAll/div4" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="date_view">
+                            <p cmsKey="pages/news/NewsAll/p3" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}>{item.created_at}</p>
+                            <span cmsKey="pages/news/NewsAll/span1" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}>
+                                <IoEyeSharp cmsGraphic /> {item.views}
                             </span>
                         </div>
                     </div>
                 ))}
             </div>
-            {failed && <p role="alert">{{ uz: "Yangiliklarni yuklab bo‘lmadi. Qayta urinib ko‘ring.", ru: "Не удалось загрузить новости. Попробуйте ещё раз.", en: "Could not load news. Please try again." }[leng]}</p>}
+            {failed && <p cmsKey="pages/news/NewsAll/p4" role="alert">{{ uz: "Yangiliklarni yuklab bo‘lmadi. Qayta urinib ko‘ring.", ru: "Не удалось загрузить новости. Попробуйте ещё раз.", en: "Could not load news. Please try again." }[leng]}</p>}
             {nextPage !== null && (
-                <button className='moreNewsBtn' onClick={loadMoreNews} disabled={loading}>
+                <button cmsKey="pages/news/NewsAll/button1" className='moreNewsBtn' onClick={loadMoreNews} disabled={loading}>
                     {loading ? (
                         leng === 'uz' ? "Yuklanmoqda..." : leng === 'ru' ? "Загрузка..." : "Loading..."
                     ) : (

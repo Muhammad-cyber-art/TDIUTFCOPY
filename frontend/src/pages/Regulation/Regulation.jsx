@@ -79,19 +79,19 @@ export default function Regulation() {
 
     return (
         <>
-            <div className="ustav">
+            <div cmsKey="pages/Regulation/Regulation/div1" className="ustav">
                 <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
-                <div className="ustavImgs">
-                    <img src={image1} alt="" />
-                    <img src={image2} alt="" />
-                    <img src={image3} alt="" />
-                    <img src={image4} alt="" />
-                    <img src={image5} alt="" />
-                    <img src={image6} alt="" />
-                    <img src={image7} alt="" />
-                    <img src={image8} alt="" />
-                    <img src={image9} alt="" />
-                    <img src={image10} alt="" />
+                <div cmsKey="pages/Regulation/Regulation/div2" className="ustavImgs">
+                    <img cmsKey="pages/Regulation/Regulation/img1" src={image1} alt="" />
+                    <img cmsKey="pages/Regulation/Regulation/img2" src={image2} alt="" />
+                    <img cmsKey="pages/Regulation/Regulation/img3" src={image3} alt="" />
+                    <img cmsKey="pages/Regulation/Regulation/img4" src={image4} alt="" />
+                    <img cmsKey="pages/Regulation/Regulation/img5" src={image5} alt="" />
+                    <img cmsKey="pages/Regulation/Regulation/img6" src={image6} alt="" />
+                    <img cmsKey="pages/Regulation/Regulation/img7" src={image7} alt="" />
+                    <img cmsKey="pages/Regulation/Regulation/img8" src={image8} alt="" />
+                    <img cmsKey="pages/Regulation/Regulation/img9" src={image9} alt="" />
+                    <img cmsKey="pages/Regulation/Regulation/img10" src={image10} alt="" />
                 </div>
             </div>
             <Footer />

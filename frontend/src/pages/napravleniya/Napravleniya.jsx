@@ -153,12 +153,12 @@ export default function Napravlenya() {
     const { leng } = useContext(AppContext);
 
     return (
-        <div className="napravleniya">
-            <p className="study_title">{leng == 'uz' ? "TA’LIM YOʻNALISHLARI" : leng == 'ru' ? "НАПРАВЛЕНИЯ ОБУЧЕНИЯ" : "FIELDS OF STUDY" }</p>
-            <div className="study_btnAnim_line2">
+        <div cmsKey="pages/napravleniya/Napravleniya/div1" className="napravleniya">
+            <p cmsKey="pages/napravleniya/Napravleniya/p1" className="study_title">{leng == 'uz' ? "TA’LIM YOʻNALISHLARI" : leng == 'ru' ? "НАПРАВЛЕНИЯ ОБУЧЕНИЯ" : "FIELDS OF STUDY" }</p>
+            <div cmsKey="pages/napravleniya/Napravleniya/div2" className="study_btnAnim_line2">
                 {textYonalish.map((item, index) => (
-                    <button key={index}>
-                        <img src={item.icon} alt={item.ru} />
+                    <button cmsKey="pages/napravleniya/Napravleniya/button1" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")} key={index}>
+                        <img cmsKey="pages/napravleniya/Napravleniya/img1" cmsItem={[(item?.id ?? item?.code ?? index)].join(".")} src={item.icon} alt={item.ru} />
                         {item[leng]}
                     </button>
                 ))}

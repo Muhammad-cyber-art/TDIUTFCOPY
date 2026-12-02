@@ -68,9 +68,9 @@ export default function Struktura() {
     return (
         <>
             <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
-            <div className="struktura">
-                <img src={struktura1} alt="" />
-                <img src={struktura2} alt="" />
+            <div cmsKey="pages/strukturaUnversity/Struktura/div1" className="struktura">
+                <img cmsKey="pages/strukturaUnversity/Struktura/img1" src={struktura1} alt="" />
+                <img cmsKey="pages/strukturaUnversity/Struktura/img2" src={struktura2} alt="" />
             </div>
         </>
     )

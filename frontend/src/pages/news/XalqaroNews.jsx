@@ -49,19 +49,19 @@ export default function XalqaroNews() {
   const [text, setText] = useState('К 1 ИЮНЯ «МЕЖДУНАРОДНОМУ ДНЮ ЗАЩИТЫ ДЕТЕЙ» ПРЕПОДАВАТЕЛИ КАФЕДРЫ ПЕДАГОГИКИ И ФИЛОЛОГИИ ПО ИНИЦИАТИВЕ РОЗМЕТОВОЙ С.В., ПРЕДСЕДАТЕЛЯ КОМИТЕТА ЖЕНЩИН ТЕХНОЛОГИЧЕСКОГО УНИВЕРСИТЕТА УРГЕНЧ-РАНЧ');
 
   return (
-    <div className="news_page">
+    <div cmsKey="pages/news/XalqaroNews/div1" className="news_page">
       <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
-      <div className="news_page_main">
-        <div className="news_page_main_news">
-          <img src={newsImg3} alt="" />
-          <h4 className="title">
+      <div cmsKey="pages/news/XalqaroNews/div2" className="news_page_main">
+        <div cmsKey="pages/news/XalqaroNews/div3" className="news_page_main_news">
+          <img cmsKey="pages/news/XalqaroNews/img1" src={newsImg3} alt="" />
+          <h4 cmsKey="pages/news/XalqaroNews/h41" className="title">
             К 1 ИЮНЯ «МЕЖДУНАРОДНОМУ ДНЮ ЗАЩИТЫ ДЕТЕЙ» ПРЕПОДАВАТЕЛИ КАФЕДРЫ ПЕДАГОГИКИ И ФИЛОЛОГИИ ПО ИНИЦИАТИВЕ РОЗМЕТОВОЙ С.В., ПРЕДСЕДАТЕЛЯ КОМИТЕТА ЖЕНЩИН ТЕХНОЛОГИЧЕСКОГО УНИВЕРСИТЕТА УРГЕНЧ-РАНЧ
           </h4>
-          <div className="date_view">
-            <p>10/06/24</p>
-            <span><IoEyeSharp />162</span>
+          <div cmsKey="pages/news/XalqaroNews/div4" className="date_view">
+            <p cmsKey="pages/news/XalqaroNews/p1">10/06/24</p>
+            <span cmsKey="pages/news/XalqaroNews/span1"><IoEyeSharp cmsGraphic />162</span>
           </div>
-          <p className="desc">
+          <p cmsKey="pages/news/XalqaroNews/p2" className="desc">
             По случаю праздника «Международный день защиты детей» 1 июня по инициативе С. Розметовой, председателя Комитета женщин Технологического университета Ургенч-Ранч, преподавателей кафедры педагогики и Филолог Н.Мадрахимова, Н.Джаббаровы посетили специализированные дошкольные образовательные организации №22 и №37 города Ургенча, где вручили праздничные подарки обучающимся там детям.
 
             ✅Ранч – университет больших возможностей!

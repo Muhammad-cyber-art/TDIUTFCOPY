@@ -150,22 +150,22 @@ export default function Sirtqi() {
 
     return (
         <>
-            <div className="yonalish">
+            <div cmsKey="pages/Yonalishlar/Sirtqi/div1" className="yonalish">
                 <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
-                <div className="categoryYonlish">
-                    <h2 className="categoryYonlish_title">{leng == 'uz' ? "Sirtqi taʻlim yoʻnalishlari" : leng == 'ru' ? "Направления заочной формы обучения" : "Correspondence Education Academic Programs"}</h2>
-                    <div className="categoryYonlish_lists">
-                        <div className="categoryYonlish_lists_list">
-                            <span>{leng == 'uz' ? "Yo'nalish kodi" : leng == 'ru' ? "Код направление" : "Academic program code"}</span>
-                            <span>{leng == 'uz' ? "Yo'nalishlar nomi" : leng == 'ru' ? "Hаправления" : "Academic Programs"}</span>
-                            <span>{leng == 'uz' ? "Shartnoma narxi" : leng == 'ru' ? "Сумма контракта" : "Tuition fee"}</span>
+                <div cmsKey="pages/Yonalishlar/Sirtqi/div2" className="categoryYonlish">
+                    <h2 cmsKey="pages/Yonalishlar/Sirtqi/h21" className="categoryYonlish_title">{leng == 'uz' ? "Sirtqi taʻlim yoʻnalishlari" : leng == 'ru' ? "Направления заочной формы обучения" : "Correspondence Education Academic Programs"}</h2>
+                    <div cmsKey="pages/Yonalishlar/Sirtqi/div3" className="categoryYonlish_lists">
+                        <div cmsKey="pages/Yonalishlar/Sirtqi/div4" className="categoryYonlish_lists_list">
+                            <span cmsKey="pages/Yonalishlar/Sirtqi/span1">{leng == 'uz' ? "Yo'nalish kodi" : leng == 'ru' ? "Код направление" : "Academic program code"}</span>
+                            <span cmsKey="pages/Yonalishlar/Sirtqi/span2">{leng == 'uz' ? "Yo'nalishlar nomi" : leng == 'ru' ? "Hаправления" : "Academic Programs"}</span>
+                            <span cmsKey="pages/Yonalishlar/Sirtqi/span3">{leng == 'uz' ? "Shartnoma narxi" : leng == 'ru' ? "Сумма контракта" : "Tuition fee"}</span>
                         </div>
                         {
-                            apiData.map(item => (
-                                <div className="categoryYonlish_lists_list">
-                                    <span>{item.code}</span>
-                                    <span>{item[`name_${leng}`]}</span>
-                                    <span>{item.price} {leng == 'uz' ? "so'm" : leng == 'ru' ? 'сум' : "uzs"}</span>
+                            apiData.map((item, cmsIndex0) => (
+                                <div cmsKey="pages/Yonalishlar/Sirtqi/div5" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")} className="categoryYonlish_lists_list">
+                                    <span cmsKey="pages/Yonalishlar/Sirtqi/span4" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}>{item.code}</span>
+                                    <span cmsKey="pages/Yonalishlar/Sirtqi/span5" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}>{item[`name_${leng}`]}</span>
+                                    <span cmsKey="pages/Yonalishlar/Sirtqi/span6" cmsItem={[(item?.id ?? item?.code ?? cmsIndex0)].join(".")}>{item.price} {leng == 'uz' ? "so'm" : leng == 'ru' ? 'сум' : "uzs"}</span>
                                 </div>
                             ))
                         }
@@ -173,20 +173,20 @@ export default function Sirtqi() {
                 </div>
                 {
                     leng == 'uz' ? (
-                        <div className="eslatma">
-                            <p>Eslatma: Ikkinchi mutaxassislikga barcha yo'nalishlar bo'yicha 2 kursdan qabul qilinadi (2024-2025 o'quv yilida ochilgan yo'nalishlaridan tashqari).</p>
-                            <p>*60110400 - Boshlang'ich ta'lim va 60111200 -Jismoniy madaniyat yo'nalishining sirtqi ta'lim shakliga hujjat topshirish uchun kamida 5 yillik pedagogik stajga ega bo'lish talab qilinadi. **60730900 - Shahar qurilish va loyihalash va 60730100 - Arxitektura yo'nalishlarning sirtqi ta'lim shakliga talabalar imtihon asosida qabul qilinadi</p>
+                        <div cmsKey="pages/Yonalishlar/Sirtqi/div6" className="eslatma">
+                            <p cmsKey="pages/Yonalishlar/Sirtqi/p1">Eslatma: Ikkinchi mutaxassislikga barcha yo'nalishlar bo'yicha 2 kursdan qabul qilinadi (2024-2025 o'quv yilida ochilgan yo'nalishlaridan tashqari).</p>
+                            <p cmsKey="pages/Yonalishlar/Sirtqi/p2">*60110400 - Boshlang'ich ta'lim va 60111200 -Jismoniy madaniyat yo'nalishining sirtqi ta'lim shakliga hujjat topshirish uchun kamida 5 yillik pedagogik stajga ega bo'lish talab qilinadi. **60730900 - Shahar qurilish va loyihalash va 60730100 - Arxitektura yo'nalishlarning sirtqi ta'lim shakliga talabalar imtihon asosida qabul qilinadi</p>
                         </div>
                     ) : leng == 'ru' ? (
-                        <div className="eslatma">
-                            <p>ПРИМЕЧАНИЕ: На вторую специальность прием по всем направлением осуществляется со второго курса.</p>
-                            <p>- *60110400 – Для подачи документов на заочное направление обучения «Начальное образование», требуется как минимум, наличие пятилетнего педагогического стажа.</p>
+                        <div cmsKey="pages/Yonalishlar/Sirtqi/div7" className="eslatma">
+                            <p cmsKey="pages/Yonalishlar/Sirtqi/p3">ПРИМЕЧАНИЕ: На вторую специальность прием по всем направлением осуществляется со второго курса.</p>
+                            <p cmsKey="pages/Yonalishlar/Sirtqi/p4">- *60110400 – Для подачи документов на заочное направление обучения «Начальное образование», требуется как минимум, наличие пятилетнего педагогического стажа.</p>
                         </div>
                     ) :
                         (
-                            <div className="eslatma">
-                                <p>Admission to the second specialty begins from the 2nd year for all fields (except for those newly opened in the 2024-2025 academic year).</p>
-                                <p>A minimum of 5 years of pedagogical experience is required to apply for the correspondence education program in 60110400 - Primary Education and 60111200 - Physical Education Students applying for the correspondence program in 60730900 - Urban Planning and Design and 60730100 - Architecture are admitted based on examination results.</p>
+                            <div cmsKey="pages/Yonalishlar/Sirtqi/div8" className="eslatma">
+                                <p cmsKey="pages/Yonalishlar/Sirtqi/p5">Admission to the second specialty begins from the 2nd year for all fields (except for those newly opened in the 2024-2025 academic year).</p>
+                                <p cmsKey="pages/Yonalishlar/Sirtqi/p6">A minimum of 5 years of pedagogical experience is required to apply for the correspondence education program in 60110400 - Primary Education and 60111200 - Physical Education Students applying for the correspondence program in 60730900 - Urban Planning and Design and 60730100 - Architecture are admitted based on examination results.</p>
                             </div>
                         )
                 }

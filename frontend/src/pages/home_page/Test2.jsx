@@ -24,14 +24,14 @@ export default function Test2() {
     }, []);
     return (
         <>
-            <div>
-                <div style={{ height: '1000px', paddingTop: '60px' }}>
+            <div cmsKey="pages/home_page/Test2/div1">
+                <div cmsKey="pages/home_page/Test2/div2" style={{ height: '1000px', paddingTop: '60px' }}>
                     Scroll down
                 </div>
-                <div id="target-div" style={{ height: '500px', backgroundColor: isFixed ? 'yellow' : 'lightblue', position: isFixed ? 'fixed' : 'static', top: isFixed ? '60px' : 'auto', width: '100%' }}>
+                <div cmsKey="pages/home_page/Test2/div3" id="target-div" style={{ height: '500px', backgroundColor: isFixed ? 'yellow' : 'lightblue', position: isFixed ? 'fixed' : 'static', top: isFixed ? '60px' : 'auto', width: '100%' }}>
                     Target div
                 </div>
-                <div style={{ height: '1000px' }}>
+                <div cmsKey="pages/home_page/Test2/div4" style={{ height: '1000px' }}>
                     Content after div
                 </div>
             </div>

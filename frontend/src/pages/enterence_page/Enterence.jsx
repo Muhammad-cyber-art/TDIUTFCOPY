@@ -5,12 +5,12 @@ const rssImg = "/static/media/rssbtn.e12442b976d373e2fb77f9859be52a15.svg";
 export default function Enterence() {
     return (
         <>
-            <div className='entposon'>
-                <div id="enterence_frame">
-                        <img src={enterencyText} alt="" />
-                        <div class="enterence_btn">
-                            <a href="#" id="hemis"><img src={hemisImg} alt="" /></a>
-                            <a href="#" id="rss"><img src={rssImg} alt="" /></a>
+            <div cmsKey="pages/enterence_page/Enterence/div1" className='entposon'>
+                <div cmsKey="pages/enterence_page/Enterence/div2" id="enterence_frame">
+                        <img cmsKey="pages/enterence_page/Enterence/img1" src={enterencyText} alt="" />
+                        <div cmsKey="pages/enterence_page/Enterence/div3" class="enterence_btn">
+                            <a cmsKey="pages/enterence_page/Enterence/a1" href="#" id="hemis"><img cmsKey="pages/enterence_page/Enterence/img2" src={hemisImg} alt="" /></a>
+                            <a cmsKey="pages/enterence_page/Enterence/a2" href="#" id="rss"><img cmsKey="pages/enterence_page/Enterence/img3" src={rssImg} alt="" /></a>
                     </div>
                 </div>
             </div>

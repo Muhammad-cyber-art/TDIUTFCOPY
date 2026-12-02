@@ -46,7 +46,7 @@ export default function RulesEtika() {
 
     return (
         <>
-            <div className="rules">
+            <div cmsKey="pages/rulesEtika/RulesEtika/div1" className="rules">
                 {/* Tugmalar komponenti */}
                 <Btns activeButton={activeButton} setActiveButton={setActiveButton} buttons={buttons} />
 
@@ -58,8 +58,8 @@ export default function RulesEtika() {
                         </p>
                     ))}
                 </div> */}
-                <div className='pdfOpener' style={{ margin: '20px' }}>
-                    <iframe
+                <div cmsKey="pages/rulesEtika/RulesEtika/div2" className='pdfOpener' style={{ margin: '20px' }}>
+                    <iframe cmsKey="pages/rulesEtika/RulesEtika/iframe1"
                         src={pdfFile}
                         title="Odob Axloq Kodeksi"
                         className="responsiveIframe"

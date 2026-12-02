@@ -40,12 +40,12 @@ export default function XQQ() {
     }, [docxUrl])
 
     return (
-        <div className="xqq_page">
-            <div className="xqq_doc_container" ref={containerRef} />
+        <div cmsKey="pages/xqq/XQQ/div1" className="xqq_page">
+            <div cmsKey="pages/xqq/XQQ/div2" className="xqq_doc_container" ref={containerRef} />
             {error && (
-                <div className="xqq_fallback_card">
-                    <p>{error}</p>
-                    <a className="xqq_btn" href={docxUrl} target="_blank" rel="noreferrer">Hujjatni yuklab olish</a>
+                <div cmsKey="pages/xqq/XQQ/div3" className="xqq_fallback_card">
+                    <p cmsKey="pages/xqq/XQQ/p1">{error}</p>
+                    <a cmsKey="pages/xqq/XQQ/a1" className="xqq_btn" href={docxUrl} target="_blank" rel="noreferrer">Hujjatni yuklab olish</a>
                 </div>
             )}
         </div>

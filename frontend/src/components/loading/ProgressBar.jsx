@@ -42,8 +42,8 @@ const ProgressBar = ({ targetProgress }) => {
   };
 
   return (
-    <div style={containerStyles}>
-      <div style={fillerStyles}>
+    <div cmsKey="components/loading/ProgressBar/div1" style={containerStyles}>
+      <div cmsKey="components/loading/ProgressBar/div2" style={fillerStyles}>
         {/* <span style={labelStyles}>{`${progress}%`}</span> */}
       </div>
     </div>

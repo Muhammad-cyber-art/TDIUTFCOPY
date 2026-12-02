@@ -62,7 +62,7 @@ export default function HomeAboutSwiper({ item = [] }) {
             {item.length > 0 ? (
                 item.map((data, index) => (
                     <SwiperSlide key={index}>
-                        <img src={data.image} alt={`Slide ${index}`} />
+                        <img cmsKey="components/homeAboutSwiper/HomeAboutSwiper/img1" cmsItem={[(data?.id ?? data?.code ?? index)].join(".")} src={data.image} alt={`Slide ${index}`} />
                     </SwiperSlide>
                 ))
             ) : (

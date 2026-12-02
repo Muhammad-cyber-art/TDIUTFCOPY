@@ -1,3 +1,4 @@
+import SiteEditor from "./cms/SiteEditor";
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
@@ -106,17 +107,19 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  if (loading) {
-    return <Loading />;
-  }
+
 
   return (
     <div className="App">
       <BrowserRouter>
+        <SiteEditor language={leng} setLanguage={setLeng}>
+          {loading ? <Loading /> : <>
         <Navbar leng={leng} setLeng={setLeng} />
         <AppContext.Provider value={{ leng, setLeng }}>
           <AnimatedRoutes />
         </AppContext.Provider>
+          </>}
+        </SiteEditor>
       </BrowserRouter>
     </div>
   );

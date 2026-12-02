@@ -1,0 +1,15 @@
+.cms-panel { position:fixed;z-index:2147483647;right:12px;bottom:12px;width:min(340px,calc(100vw - 24px));max-height:75vh;overflow:auto;box-sizing:border-box;background:#fff;color:#17263b;border:1px solid #aab8c9;border-radius:10px;padding:14px;box-shadow:0 6px 32px #0003;font:15px/1.45 system-ui,sans-serif;text-align:left }
+.cms-panel header,.cms-actions,.cms-sort {display:flex;gap:8px;align-items:center;justify-content:space-between;position:static;width:auto;height:auto}
+.cms-panel header {margin-bottom:12px}
+.cms-panel p,.cms-panel details,.cms-panel fieldset {margin:9px 0}
+.cms-panel label {display:block;margin:8px 0}
+.cms-panel button,.cms-panel input,.cms-panel select,.cms-panel textarea {font:inherit;color:#14243a;background:white;border:1px solid #97a8bd;border-radius:5px;padding:5px}
+.cms-panel input:not([type=checkbox]),.cms-panel textarea,.cms-panel select {display:block;box-sizing:border-box;width:100%}
+.cms-panel textarea {min-height:65px;resize:vertical}
+.cms-panel button,.cms-panel summary {cursor:pointer}
+.cms-panel button:disabled {opacity:.5}
+.cms-actions button:first-child {background:#174aa1;color:white}
+.cms-panel a {color:#174aa1}
+.cms-sort span {flex:1}
+.cms-picking [data-edit-slot]:hover,[data-edit-selected] {outline:2px dashed #146ff5!important;outline-offset:-2px}
+[data-edit-hidden=true] {opacity:.4}

@@ -1,4 +1,6 @@
 import "./portal.css";
+import {RanchBanner, sectionImages} from "./RanchHome";
+import logo from "./ranch/logomain.svg";
 import React from "react";
 import {createRoot} from "react-dom/client";
 import {BrowserRouter} from "react-router-dom";
@@ -24,8 +26,8 @@ function href(path, changes={}) {
 const menu = new Map(data.navigation.map(item => [item.path,item.label]));
 const mainLinks = ["/kunduzgi","/department","/newsAll","/form"];
 function Directory({paths, area}) {
-  return <nav className="directory" aria-label={w[4]} cmsKey={"portal/"+area+"/directory"}>
-    {paths.map(path => <a key={path} cmsKey={"portal/"+area+"/link"} cmsItem={path} href={href(path)}>{menu.get(path)}</a>)}
+  return <nav className={area==="home"?"directory ranch-tiles":"directory"} aria-label={w[4]} cmsKey={"portal/"+area+"/directory"}>
+    {paths.map(path => <a key={path} cmsKey={"portal/"+area+"/link"} cmsItem={path} href={href(path)}>{area==="home" && <img cmsKey="portal/home/tile-image" cmsItem={path} src={sectionImages[path]} alt="" loading="lazy"/>}{menu.get(path)}</a>)}
   </nav>;
 }
 function Story({item}) {
@@ -45,12 +47,14 @@ function App() {
   return <SiteEditor language={data.lang} setLanguage={setLanguage}>
     <a cmsKey="portal/shared/skip" className="skip" href="#content">{w[10]}</a>
     <header cmsKey="portal/shared/header" className="mast">
-      <a className="brand" cmsKey="portal/shared/brand" href={href("/")}>Ochiq Kampus</a>
+      <img className="ranch-logo" cmsKey="portal/shared/logo" src={logo} alt=""/>
+      <a className="brand" cmsKey="portal/shared/brand" href={href("/")}>UTU Ranch</a>
       <details cmsKey="portal/shared/menuContainer" className="menu"><summary cmsKey="portal/shared/menuTitle">{w[0]}</summary><Directory paths={[...menu.keys()]} area="shared/menu"/></details>
       <select cmsKey="portal/shared/language" aria-label="Til / Язык / Language" value={data.lang} onChange={e=>setLanguage(e.target.value)}>
         <option cmsKey="portal/shared/langUz" value="uz">O‘zbekcha</option><option cmsKey="portal/shared/langRu" value="ru">Русский</option><option cmsKey="portal/shared/langEn" value="en">English</option></select>
     </header>
     <main cmsKey="portal/main" id="content">
+      {home && <RanchBanner lang={data.lang}/>}
       <section className={home?"hero":"heading"} cmsKey="portal/heading">
         <h1 cmsKey="portal/title">{data.search?w[11]:home?w[2]:data.name}</h1>
         {home && <p cmsKey="portal/description">{w[3]}</p>}
@@ -77,7 +81,7 @@ function App() {
         {page<data.pager.total && <a cmsKey="portal/next" href={href(location.pathname+location.search,{page:page+1})}>{w[8]}</a>}
       </nav>}
     </main>
-    <footer cmsKey="portal/shared/footer"><a cmsKey="portal/shared/footerBrand" href={href("/")}>Ochiq Kampus</a><a cmsKey="portal/shared/footerAdmin" href="/admin/">Admin</a></footer>
+    <footer cmsKey="portal/shared/footer"><a cmsKey="portal/shared/footerBrand" href={href("/")}>UTU Ranch</a><a cmsKey="portal/shared/footerAdmin" href="/admin/">Admin</a></footer>
   </SiteEditor>;
 }
 createRoot(document.getElementById("root")).render(<BrowserRouter><App/></BrowserRouter>);

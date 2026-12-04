@@ -27,7 +27,7 @@ class PublicationTests(TestCase):
         for route, spec in SECTIONS.items():
             with self.subTest(route=route):
                 response = self.client.get("/" + route, follow=True)
-                self.assertContains(response, "Ochiq Kampus")
+                self.assertContains(response, "UTU Ranch")
         self.assertEqual(self.client.get("/static/js/main.a37272db.js").status_code, 404)
         self.assertContains(self.client.get("/robots.txt"), "Disallow: /admin/")
         self.assertEqual(self.client.get("/health/ready/").json()["status"], "ok")

@@ -106,7 +106,7 @@ def frontend(request, section="", pk=None):
     if pager["current"] > 1:
         params["page"] = pager["current"]
     canonical = request.build_absolute_uri(request.path.rstrip("/") or "/").split("?")[0] + "?" + urlencode(params)
-    description = next((strip_tags(obj["text"])[:160] for obj in overview if obj["text"]), name + " · Ochiq Kampus")
+    description = next((strip_tags(obj["text"])[:160] for obj in overview if obj["text"]), name + " · UTU Ranch")
     return render(request, "portal/index.html", {"data": data, "canonical": canonical,
                   "description": description, "title": name, "lang": lang})
 

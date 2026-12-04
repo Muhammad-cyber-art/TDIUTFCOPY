@@ -6,3 +6,21 @@
 .hero,.heading{padding:clamp(1.6rem,5vw,4rem) clamp(1rem,4vw,3.5rem);margin:1.5rem 0;background:#e2f1e8;border-radius:.5rem}.hero h1,.heading h1{font-weight:500;font-size:clamp(2rem,6vw,5rem);line-height:1.04;letter-spacing:-.045em;margin:0;overflow-wrap:anywhere}.hero p{font-size:1.2rem;line-height:1.5;max-width:42rem}.search{display:flex;max-width:33rem;gap:.4rem;margin-top:1.5rem}.search input[type=search]{min-width:0;flex:1}.search button{background:var(--green);color:white;border:0;padding:.65rem 1rem;border-radius:.35rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1rem}.subheading{margin:2.5rem 0 1rem;font-size:1.8rem}article,.empty{padding:1.3rem;border:1px solid var(--line);border-radius:.4rem;background:white;overflow-wrap:anywhere}main>article{margin-bottom:1rem}article h2{margin:.4rem 0 1rem}article img{max-width:100%;max-height:18rem;object-fit:contain}.prose{line-height:1.65;max-width:74ch}.paging,footer{display:flex;gap:1rem;margin-top:2rem}.paging{align-items:center}.skip{position:fixed;left:1rem;top:-5rem;background:white;padding:.75rem;z-index:8}.skip:focus{top:.25rem}footer{border-top:1px solid var(--line);border-bottom:0;justify-content:space-between}
 @media(max-width:34rem){.mast{gap:.5rem;flex-wrap:wrap}.mast select{max-width:6.2rem}.hero h1{font-size:2.8rem}}
+
+/* Ranch masthead, layered campus illustration and photographic navigation. */
+:root{--ink:#222;--green:#a92c16;--line:#dedbd8;--paper:#fff}
+.ranch-logo{width:2.8rem;height:2.8rem}.brand:before{display:none}
+.brand,.hero h1,.heading h1,.subheading,article h2{font-family:Arial,sans-serif;font-weight:700}
+.mast{position:relative;z-index:6}.brand{color:#262626}
+.ranch-scene{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2/1;margin-top:.8rem;background:#fff}
+.ranch-scene img{display:block}.ranch-lettering{position:absolute;top:-8%;left:33%;width:33%;height:93%;object-fit:contain}
+.ranch-building{position:absolute;bottom:0;width:100%;left:0;height:auto}.ranch-night{opacity:0;transition:opacity .5s}.ranch-night.active{opacity:1}
+.ranch-portrait{position:absolute;left:-4%;bottom:0;width:42%;height:96%;object-fit:contain;object-position:bottom}
+.ranch-arcs{position:absolute;inset:0;z-index:-1}.ranch-arcs img{position:absolute;right:2%;top:2%;width:26%}.ranch-arcs img:nth-child(1){right:23%;width:13%}.ranch-arcs img:nth-child(2){right:14%;width:20%}
+.ranch-switch{position:absolute;bottom:3%;right:2%;display:flex;gap:3px;background:white;padding:4px;border-radius:2rem}
+.ranch-switch button{border:0;background:white;color:#423a37;border-radius:2rem;padding:.45rem .9rem}.ranch-switch button[aria-pressed=true]{color:white;background:#a93017}
+.hero,.heading{background:#f5f3f2}.hero h1,.heading h1{font-size:clamp(2rem,4vw,3.8rem)}.ranch-tiles{gap:1rem;background:transparent;border:0;margin-bottom:1.5rem}
+.ranch-tiles a{display:block;border-radius:1rem;overflow:hidden;background:#f5f3f2;padding:0 0 .9rem;text-indent:1rem;color:#322923;font-weight:bold}
+.ranch-tiles img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;margin-bottom:.8rem}
+@media(max-width:36rem){.ranch-logo{width:2rem;height:2rem}.ranch-tiles{grid-template-columns:1fr 1fr;gap:.6rem}.ranch-scene{aspect-ratio:1.55}.ranch-switch button{font-size:.8rem;padding:.4rem .65rem}}
+@media(prefers-reduced-motion:reduce){.ranch-night{transition:none}}
